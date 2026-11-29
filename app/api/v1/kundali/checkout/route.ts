@@ -276,29 +276,6 @@ export async function POST(request: NextRequest) {
       },
     });
 
-    await prisma.payment.create({
-      data: {
-        userId: user?.id ?? null,
-        purpose: "KUNDALI",
-        orderId: created.order.id,
-
-        amount,
-        currency: "INR",
-        method: "OTHER",
-        status: "PENDING",
-
-        gateway: gatewayOrder.gateway,
-        gatewayOrderId: gatewayOrder.gatewayOrderId,
-
-        description: `Kundali - ${service.name}`,
-
-        metadata: {
-          kundaliRecordId: created.record.id,
-          deliveryMethod: data.deliveryMethod,
-        },
-      },
-    });
-
     return NextResponse.json({
       success: true,
       message: "Kundali checkout created.",
