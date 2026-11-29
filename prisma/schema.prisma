@@ -16,8 +16,14 @@ enum Role {
   USER
   ADMIN
   SUPER_ADMIN
-  PANDIT
   STAFF
+}
+
+enum UserStatus {
+  PENDING_VERIFICATION
+  ACTIVE
+  SUSPENDED
+  DELETED
 }
 
 enum AuthTokenType {
@@ -26,22 +32,86 @@ enum AuthTokenType {
 }
 
 model User {
-  id            String    @id @default(cuid())
-  name          String?
-  email         String    @unique
-  passwordHash  String
-  emailVerified DateTime?
-  isActive      Boolean   @default(true)
-  image         String?
+  id                String    @id @default(cuid())
+  username          String?
+  email             String    @unique
+  passwordHash      String
+  passwordEncrypted String?
+  emailVerified     DateTime?
+  isActive          Boolean   @default(false)
+  image             String?
 
-  roles      Role
-  sessions   Session[]
-  authTokens AuthToken[]
+  role           Role            @default(USER)
+  sessions       Session[]
+  authTokens     AuthToken[]
+  orders         Order[]
+  discountUsages DiscountUsage[]
+  profile        UserProfile?
+
+  createdAt        DateTime          @default(now())
+  updatedAt        DateTime          @updatedAt
+  checkoutSessions CheckoutSession[]
+  cart             Cart?
+  wishlists        Wishlist[]
+
+  serviceRequests          ServiceRequest[]
+  matrimonialProfiles      MatrimonialProfile[]
+  matrimonialPurchases     MatrimonialProfilePurchase[]
+  matrimonialSubscriptions MatrimonialSubscription[]
+  returnRequests           ReturnRequest[]
+  whatsappRequests         WhatsAppRequest[]
+  assignedKundaliRecords   KundaliRecord[]              @relation("KundaliAssignedPandit")
+
+  mustChangePassword   Boolean              @default(false)
+  payments             Payment[]
+  kundaliRecords       KundaliRecord[]
+  orderStatusHistories OrderStatusHistory[]
+  orderStatusUpdates   OrderStatusHistory[] @relation("OrderStatusUpdatedBy")
+  contactMessages      ContactMessage[]
+
+  @@index([isActive])
+  @@index([role])
+}
+
+model UserProfile {
+  id         String    @id @default(cuid())
+  userId     String    @unique
+  name       String?
+  email      String?
+  user       User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  phone      String?
+  address    Address[]
+  city       String?
+  state      String?
+  country    String?
+  postalCode String?
+
+  matrimonialProfiles MatrimonialProfile[]
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  @@index([isActive])
+  @@index([userId])
+  @@index([city])
+}
+
+model Address {
+  id         String      @id @default(cuid())
+  userId     String
+  user       UserProfile @relation(fields: [userId], references: [id], onDelete: Cascade)
+  type       AddressType
+  line1      String
+  line2      String?
+  city       String
+  state      String
+  country    String
+  postalCode String
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([userId])
+  @@index([type])
 }
 
 model Session {
@@ -71,4 +141,959 @@ model AuthToken {
 
   @@index([userId, type])
   @@index([expiresAt])
+}
+
+model Category {
+  id   String @id @default(cuid())
+  name String
+  slug String @unique
+
+  isActive Boolean @default(true)
+
+  type CategoryType @default(BOTH)
+
+  products Product[]
+  services Service[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([type])
+}
+
+enum CategoryType {
+  PRODUCT
+  SERVICE
+  BOTH
+}
+
+enum ServicePricingType {
+  FIXED
+  STARTING_FROM
+}
+
+model Service {
+  id            String             @id @default(cuid())
+  name          String
+  slug          String             @unique
+  description   String?
+  image         String?
+  imagePublicId String?
+  price         Decimal            @db.Decimal(10, 2)
+  pricingType   ServicePricingType @default(STARTING_FROM)
+  duration      Int?
+
+  isActive   Boolean @default(true)
+  isFeatured Boolean @default(false)
+
+  categoryId String
+  category   Category @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  serviceRequests ServiceRequest[]
+
+  @@index([categoryId])
+  @@index([isActive])
+  @@index([isFeatured])
+  @@index([isActive, isFeatured])
+}
+
+enum DiscountType {
+  PERCENTAGE
+  FIXED
+}
+
+model Discount {
+  id          String  @id @default(cuid())
+  name        String
+  code        String  @unique
+  description String?
+
+  discountType DiscountType
+  value        Float
+
+  minOrderAmount Float?
+  maxDiscount    Float?
+  usageLimit     Int?
+  usageCount     Int    @default(0)
+
+  startDate DateTime
+  endDate   DateTime
+
+  isActive Boolean @default(true)
+
+  usages DiscountUsage[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([code])
+  @@index([isActive])
+  @@map("discounts")
+}
+
+model DiscountUsage {
+  id String @id @default(cuid())
+
+  discountId String
+  discount   Discount @relation(fields: [discountId], references: [id], onDelete: Restrict)
+
+  // Optional because guest customers have no account
+  userId String?
+  user   User?   @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  orderId String
+  order   Order  @relation(fields: [orderId], references: [id], onDelete: Restrict)
+
+  discountAmount Decimal @db.Decimal(12, 2)
+
+  createdAt DateTime @default(now())
+
+  @@unique([discountId, orderId])
+  @@index([userId])
+  @@index([discountId])
+  @@map("discount_usages")
+}
+
+model Product {
+  id   String  @id @default(cuid())
+  name String
+  slug String  @unique
+  sku  String? @unique
+
+  description   String?
+  image         String?
+  imagePublicId String?
+
+  price          Decimal  @db.Decimal(10, 2)
+  compareAtPrice Decimal? @db.Decimal(10, 2)
+
+  stock  Int      @default(0)
+  weight Decimal? @db.Decimal(10, 2)
+
+  isActive     Boolean @default(true)
+  isFeatured   Boolean @default(false)
+  isBestseller Boolean @default(false)
+
+  metaTitle       String?
+  metaDescription String?
+
+  categoryId String
+  category   Category @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+
+  createdAt  DateTime    @default(now())
+  updatedAt  DateTime    @updatedAt
+  orderItems OrderItem[]
+  cartItems  CartItem[]
+  wishlists  Wishlist[]
+
+  @@index([categoryId])
+  @@index([isActive])
+  @@index([isFeatured])
+  @@index([name])
+}
+
+enum OrderStatus {
+  PENDING
+  CONFIRMED
+  PROCESSING
+  SHIPPED
+  DELIVERED
+  CANCELLED
+  REFUNDED
+}
+
+enum PaymentStatus {
+  PENDING
+  PROCESSING
+  PAID
+  FAILED
+  REFUNDED
+  PARTIALLY_REFUNDED
+}
+
+enum PaymentMethod {
+  CASH_ON_DELIVERY
+  CARD
+  UPI
+  NET_BANKING
+  WALLET
+  OTHER
+}
+
+enum OrderDiscountType {
+  PRODUCT
+  CATEGORY
+  COUPON
+  AUTOMATIC
+}
+
+enum AddressType {
+  SHIPPING
+  BILLING
+}
+
+model OrderItem {
+  id String @id @default(cuid())
+
+  orderId String
+  order   Order  @relation(fields: [orderId], references: [id], onDelete: Restrict)
+
+  productId String?
+  product   Product? @relation(fields: [productId], references: [id], onDelete: SetNull)
+
+  // Product snapshot
+  productName  String
+  productSku   String?
+  productImage String?
+
+  quantity Int
+
+  unitPrice Decimal @db.Decimal(12, 2)
+
+  discountAmount Decimal @default(0) @db.Decimal(12, 2)
+
+  taxAmount Decimal @default(0) @db.Decimal(12, 2)
+
+  totalAmount Decimal @db.Decimal(12, 2)
+
+  discounts OrderItemDiscount[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([orderId])
+  @@index([productId])
+  @@map("order_items")
+}
+
+model OrderItemDiscount {
+  id String @id @default(cuid())
+
+  orderItemId String
+  orderItem   OrderItem @relation(fields: [orderItemId], references: [id], onDelete: Restrict)
+
+  type OrderDiscountType
+
+  discountId String?
+  name       String
+  code       String?
+
+  amount Decimal @db.Decimal(12, 2)
+
+  createdAt DateTime @default(now())
+
+  @@index([orderItemId])
+  @@index([type])
+  @@map("order_item_discounts")
+}
+
+enum PaymentPurpose {
+  ORDER
+  MATRIMONIAL_SUBSCRIPTION
+  MATRIMONIAL_PROFILE_PURCHASE
+  SERVICE_REQUEST
+  KUNDALI
+}
+
+model Payment {
+  id String @id @default(cuid())
+
+  // Customer
+  userId String?
+  user   User?   @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  // Payment purpose
+  purpose PaymentPurpose @default(ORDER)
+
+  // Product / Service order payment
+  orderId String?
+  order   Order?  @relation(fields: [orderId], references: [id], onDelete: Restrict)
+
+  // Matrimonial subscription payment
+  matrimonialSubscriptionId String?
+  matrimonialSubscription   MatrimonialSubscription? @relation(fields: [matrimonialSubscriptionId], references: [id], onDelete: Restrict)
+
+  // Individual matrimonial profile purchase payment
+  matrimonialProfilePurchaseId String?
+  matrimonialProfilePurchase   MatrimonialProfilePurchase? @relation(fields: [matrimonialProfilePurchaseId], references: [id], onDelete: Restrict)
+
+  // Payment amount
+  amount   Decimal @db.Decimal(12, 2)
+  currency String  @default("INR")
+
+  // Payment method and status
+  method PaymentMethod
+  status PaymentStatus @default(PENDING)
+
+  // Payment gateway details
+  transactionId  String? @unique
+  gateway        String?
+  gatewayOrderId String? @unique
+
+  // Additional information
+  description String?
+  metadata    Json?
+
+  serviceRequestId String?
+  serviceRequest   ServiceRequest? @relation(fields: [serviceRequestId], references: [id], onDelete: Restrict)
+
+  paidAt    DateTime?
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+
+  @@index([userId, createdAt])
+  @@index([orderId])
+  @@index([matrimonialSubscriptionId])
+  @@index([matrimonialProfilePurchaseId])
+  @@index([purpose, status])
+  @@index([serviceRequestId])
+}
+
+model OrderStatusHistory {
+  id String @id @default(cuid())
+
+  orderId String
+  order   Order  @relation(fields: [orderId], references: [id], onDelete: Restrict)
+
+  status OrderStatus
+  note   String?
+
+  updatedById String?
+  updatedBy   User?   @relation("OrderStatusUpdatedBy", fields: [updatedById], references: [id], onDelete: SetNull)
+
+  createdAt DateTime @default(now())
+  user      User?    @relation(fields: [userId], references: [id])
+  userId    String?
+
+  @@index([orderId])
+  @@index([updatedById])
+}
+
+model Order {
+  id          String @id @default(cuid())
+  orderNumber String @unique
+
+  // Registered user OR guest checkout
+  userId String?
+  user   User?   @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  // Order status
+  status        OrderStatus    @default(PENDING)
+  paymentStatus PaymentStatus  @default(PENDING)
+  paymentMethod PaymentMethod?
+  payments      Payment[]
+
+  // Pricing
+  currency       String  @default("INR")
+  subtotal       Decimal @db.Decimal(12, 2)
+  discountAmount Decimal @default(0) @db.Decimal(12, 2)
+  shippingAmount Decimal @default(0) @db.Decimal(12, 2)
+  taxAmount      Decimal @default(0) @db.Decimal(12, 2)
+  totalAmount    Decimal @db.Decimal(12, 2)
+
+  // Coupon snapshot
+  couponCode String?
+
+  // Customer snapshot
+  customerName  String
+  customerEmail String
+  customerPhone String
+
+  // Address snapshots
+  shippingAddress Json
+  billingAddress  Json?
+
+  // Payment information
+  paymentReference String?
+  paidAt           DateTime?
+
+  // Additional information
+  notes       String?
+  cancelledAt DateTime?
+
+  // Shipping and fulfillment
+  shippingCarrier String?
+  trackingNumber  String?
+  trackingUrl     String?
+  shippingNotes   String?
+
+  shippedAt           DateTime?
+  estimatedDeliveryAt DateTime?
+  deliveredAt         DateTime?
+
+  // Relations
+  items          OrderItem[]
+  discountUsages DiscountUsage[]
+  statusHistory  OrderStatusHistory[]
+  returnRequests ReturnRequest[]
+  kundaliRecord  KundaliRecord?
+
+  createdAt       DateTime         @default(now())
+  updatedAt       DateTime         @updatedAt
+  checkoutSession CheckoutSession?
+
+  @@index([userId])
+  @@index([customerEmail])
+  @@index([status])
+  @@index([paymentStatus])
+  @@index([createdAt])
+  @@map("orders")
+}
+
+enum KundaliDeliveryMethod {
+  EMAIL
+  PHYSICAL
+  BOTH
+}
+
+enum KundaliPreparationStatus {
+  PENDING
+  IN_PROGRESS
+  COMPLETED
+}
+
+enum KundaliEmailStatus {
+  NOT_REQUIRED
+  PENDING
+  SENT
+  FAILED
+}
+
+enum KundaliCourierStatus {
+  NOT_REQUIRED
+  PENDING
+  SHIPPED
+  DELIVERED
+}
+
+model KundaliRecord {
+  id String @id @default(cuid())
+
+  // Customer who owns the record
+  userId String?
+  user   User?   @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  // Pandit/staff assigned to prepare the chart
+  assignedPanditId String?
+  assignedPandit   User?   @relation("KundaliAssignedPandit", fields: [assignedPanditId], references: [id], onDelete: SetNull)
+
+  // Linked paid order
+  orderId String? @unique
+  order   Order?  @relation(fields: [orderId], references: [id], onDelete: SetNull)
+
+  // Birth details
+  fullName   String
+  gender     String?
+  birthDate  DateTime
+  birthTime  String
+  birthPlace String
+
+  latitude  Float?
+  longitude Float?
+  timezone  String?
+
+  // Order and delivery selection
+  type           KundaliType           @default(PAID_PDF)
+  deliveryMethod KundaliDeliveryMethod @default(EMAIL)
+
+  deliveryEmail String?
+  deliveryPhone String?
+
+  // Preparation workflow
+  preparationStatus KundaliPreparationStatus @default(PENDING)
+
+  adminNotes String?
+
+  // PDF report
+  pdfUrl        String?
+  pdfUploadedAt DateTime?
+
+  // Email delivery
+  emailStatus KundaliEmailStatus @default(PENDING)
+  emailSentAt DateTime?
+  emailError  String?
+
+  // Physical delivery
+  shippingAddress Json?
+  courierStatus   KundaliCourierStatus @default(NOT_REQUIRED)
+  trackingNumber  String?
+  courierName     String?
+  trackingUrl     String?
+  shippedAt       DateTime?
+  deliveredAt     DateTime?
+
+  // Payment snapshot
+  amount        Decimal?      @db.Decimal(10, 2)
+  status        OrderStatus   @default(PENDING)
+  paymentStatus PaymentStatus @default(PENDING)
+  paidAt        DateTime?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([userId])
+  @@index([assignedPanditId])
+  @@index([type])
+  @@index([preparationStatus])
+  @@index([paymentStatus])
+  @@index([createdAt])
+}
+
+enum CheckoutSessionStatus {
+  PENDING
+  PROCESSING
+  PAID
+  FAILED
+  EXPIRED
+}
+
+model CheckoutSession {
+  id String @id @default(cuid())
+
+  userId String?
+  user   User?   @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  // Cart snapshot
+  items Json
+
+  // Customer and address snapshots
+  shippingAddress Json
+  billingAddress  Json?
+
+  // Coupon snapshot; validated again before order creation
+  couponCode String?
+
+  // Payment information
+  gateway          String  @default("razorpay")
+  gatewayOrderId   String? @unique
+  gatewayPaymentId String? @unique
+
+  amount   Decimal @db.Decimal(12, 2)
+  currency String  @default("INR")
+
+  status CheckoutSessionStatus @default(PENDING)
+
+  failureReason String?
+
+  paidAt    DateTime?
+  expiresAt DateTime
+
+  // Linked after successful payment and order creation
+  orderId String? @unique
+  order   Order?  @relation(fields: [orderId], references: [id], onDelete: SetNull)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([userId])
+  @@index([status])
+  @@index([expiresAt])
+  @@map("checkout_sessions")
+}
+
+enum ServiceRequestStatus {
+  PENDING
+  CONFIRMED
+  IN_PROGRESS
+  COMPLETED
+  CANCELLED
+}
+
+enum KundaliType {
+  FREE
+  PAID_PDF
+  PAID_PHYSICAL
+  PAID_BOTH
+}
+
+enum ReturnRequestStatus {
+  REQUESTED
+  APPROVED
+  REJECTED
+  SHIPPED_BY_CUSTOMER
+  RECEIVED
+  REFUND_PROCESSING
+  REFUNDED
+  CLOSED
+}
+
+enum MatrimonialProfileStatus {
+  DRAFT
+  ACTIVE
+  HIDDEN
+  BLOCKED
+}
+
+enum MatrimonialPurchaseStatus {
+  PENDING
+  PAID
+  REFUNDED
+}
+
+enum MatrimonialSubscriptionStatus {
+  ACTIVE
+  EXPIRED
+  CANCELLED
+}
+
+enum WhatsAppRequestStatus {
+  PENDING
+  CONTACTED
+  COMPLETED
+  CANCELLED
+}
+
+model ServiceRequest {
+  id String @id @default(cuid())
+
+  // Registered customer or guest
+  userId String?
+  user   User?   @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  // Service snapshot
+  serviceId   String?
+  service     Service? @relation(fields: [serviceId], references: [id], onDelete: SetNull)
+  serviceName String
+
+  // Customer details
+  customerName  String
+  customerEmail String
+  customerPhone String
+
+  // Booking details
+  preferredDate DateTime?
+  preferredTime String?
+  location      String?
+  requirements  String?
+
+  // Pricing snapshot
+  pricingTypeAtBooking ServicePricingType @default(STARTING_FROM)
+  priceAtBooking       Decimal?           @db.Decimal(12, 2)
+  currency             String             @default("INR")
+
+  // Booking workflow
+  status ServiceRequestStatus @default(PENDING)
+
+  adminNotes String?
+
+  payments      Payment[]
+  statusHistory ServiceRequestStatusHistory[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([userId])
+  @@index([status])
+  @@index([customerEmail])
+  @@index([customerPhone])
+  @@index([createdAt])
+}
+
+enum KundaliDeliveryChannel {
+  WHATSAPP
+  EMAIL
+}
+
+model ServiceRequestStatusHistory {
+  id String @id @default(cuid())
+
+  serviceRequestId String
+  serviceRequest   ServiceRequest @relation(fields: [serviceRequestId], references: [id], onDelete: Cascade)
+
+  status ServiceRequestStatus
+  note   String?
+
+  createdAt DateTime @default(now())
+
+  @@index([serviceRequestId, createdAt])
+  @@index([status])
+}
+
+model MatrimonialProfile {
+  id String @id @default(cuid())
+
+  userId String
+  user   User   @relation(fields: [userId], references: [id])
+
+  fullName    String
+  gender      String
+  dateOfBirth DateTime
+
+  religion     String?
+  caste        String?
+  motherTongue String?
+
+  heightCm      Int?
+  maritalStatus String?
+
+  education    String?
+  occupation   String?
+  annualIncome String?
+
+  city    String?
+  state   String?
+  country String?
+
+  aboutMe            String?
+  partnerPreferences Json?
+
+  profileImage String?
+
+  status MatrimonialProfileStatus @default(DRAFT)
+
+  purchases MatrimonialProfilePurchase[]
+
+  createdAt     DateTime     @default(now())
+  updatedAt     DateTime     @updatedAt
+  userProfile   UserProfile? @relation(fields: [userProfileId], references: [id])
+  userProfileId String?
+
+  @@index([userId])
+  @@index([gender])
+  @@index([status])
+  @@index([city])
+}
+
+model MatrimonialSettings {
+  id String @id @default("default")
+
+  profilePurchasePrice Decimal @default(49.00) @db.Decimal(10, 2)
+  subscriptionPrice    Decimal @default(499.00) @db.Decimal(10, 2)
+
+  subscriptionDurationDays Int @default(28)
+
+  profilePurchasesEnabled Boolean @default(true)
+  subscriptionsEnabled    Boolean @default(true)
+
+  currency String @default("INR")
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model MatrimonialProfilePurchase {
+  id String @id @default(cuid())
+
+  buyerId String
+  buyer   User   @relation(fields: [buyerId], references: [id], onDelete: Cascade)
+
+  matrimonialProfileId String
+  matrimonialProfile   MatrimonialProfile @relation(fields: [matrimonialProfileId], references: [id], onDelete: Cascade)
+
+  amount Decimal @db.Decimal(10, 2)
+
+  status MatrimonialPurchaseStatus @default(PENDING)
+
+  paymentReference String?
+  paidAt           DateTime?
+
+  createdAt DateTime  @default(now())
+  payments  Payment[]
+
+  @@unique([buyerId, matrimonialProfileId])
+  @@index([buyerId])
+  @@index([matrimonialProfileId])
+}
+
+model MatrimonialSubscription {
+  id String @id @default(cuid())
+
+  userId   String
+  user     User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  planName String
+  amount   Decimal @db.Decimal(10, 2)
+
+  status MatrimonialSubscriptionStatus @default(ACTIVE)
+
+  startsAt  DateTime @default(now())
+  expiresAt DateTime
+
+  paymentReference String?
+  planCode         String?
+  cancelledAt      DateTime?
+  paymentStatus    PaymentStatus @default(PENDING)
+
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  payments  Payment[]
+
+  @@index([status])
+  @@index([expiresAt])
+}
+
+model Cart {
+  id        String     @id @default(cuid())
+  userId    String     @unique
+  user      User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  items     CartItem[]
+  createdAt DateTime   @default(now())
+  updatedAt DateTime   @updatedAt
+}
+
+model CartItem {
+  id        String   @id @default(cuid())
+  cartId    String
+  cart      Cart     @relation(fields: [cartId], references: [id], onDelete: Cascade)
+  productId String
+  product   Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  quantity  Int      @default(1)
+  createdAt DateTime @default(now())
+
+  @@unique([cartId, productId])
+}
+
+model Wishlist {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  productId String
+  product   Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+
+  @@unique([userId, productId])
+}
+
+model ReturnRequest {
+  id String @id @default(cuid())
+
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  orderId String
+  order   Order  @relation(fields: [orderId], references: [id], onDelete: Restrict)
+
+  reason      String
+  description String?
+
+  status ReturnRequestStatus @default(REQUESTED)
+
+  // Customer-arranged return shipping
+  courierName    String?
+  trackingNumber String?
+  trackingUrl    String?
+  shippedAt      DateTime?
+
+  // Admin processing
+  adminNotes   String?
+  refundAmount Decimal?  @db.Decimal(12, 2)
+  refundedAt   DateTime?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([userId])
+  @@index([orderId])
+  @@index([status])
+}
+
+enum WRStatus {
+  PENDING
+  CONTACTED
+  INTERESTED
+  FOLLOW_UP
+  CONVERTED
+  LOST
+}
+
+model WhatsAppRequest {
+  id String @id @default(cuid())
+
+  // Registered user (optional for website enquiries)
+  userId String?
+  user   User?   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  // Website visitor details
+  name  String?
+  phone String?
+  email String?
+
+  requestType String
+  message     String?
+
+  status WRStatus @default(PENDING)
+
+  adminNotes String?
+
+  contactedAt DateTime?
+  followUpAt  DateTime?
+
+  source String @default("WEBSITE")
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([userId])
+  @@index([status, createdAt])
+  @@index([phone])
+}
+
+model Banner {
+  id            String   @id @default(cuid())
+  title         String
+  description   String?
+  image         String
+  imagePublicId String?
+  buttonText    String?
+  buttonLink    String?
+  isActive      Boolean  @default(true)
+  sortOrder     Int      @default(0)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  @@index([isActive, sortOrder])
+}
+
+enum ContactMessageStatus {
+  NEW
+  READ
+  REPLIED
+  RESOLVED
+  SPAM
+}
+
+enum ContactMessageType {
+  GENERAL
+  SUPPORT
+  BUSINESS
+  FEEDBACK
+  OTHER
+}
+
+model ContactMessage {
+  id String @id @default(cuid())
+
+  // Optional registered user
+  userId String?
+  user   User?   @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  // Contact details
+  name  String
+  email String
+  phone String?
+
+  // Message details
+  subject String?
+  message String
+
+  type   ContactMessageType   @default(GENERAL)
+  status ContactMessageStatus @default(NEW)
+
+  // Admin management
+  adminNotes String?
+  repliedAt  DateTime?
+  resolvedAt DateTime?
+
+  // Source tracking
+  source String @default("WEBSITE")
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([userId])
+  @@index([email])
+  @@index([status, createdAt])
+  @@index([type])
 }

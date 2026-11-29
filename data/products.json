@@ -1,0 +1,1526 @@
+[
+  {
+    "id": 1,
+    "slug": "shree-yantra",
+    "category": "Yantra",
+    "collection": "Sacred Yantras",
+    "title": "Shree Yantra",
+    "sku": "YANTRA-SY01",
+    "badge": "Bestseller",
+    "pricing": {
+      "salePrice": 1101,
+      "regularPrice": 1500,
+      "currency": "INR",
+      "discountPercentage": 27,
+      "emi": {
+        "enabled": false
+      }
+    },
+    "image": "/products/shree-yantra/1.webp",
+    "images": [
+      "/products/shree-yantra/1.webp",
+      "/products/shree-yantra/2.webp",
+      "/products/shree-yantra/3.webp"
+    ],
+    "shortDescription": "A sacred geometric yantra traditionally associated with prosperity, abundance and spiritual harmony.",
+    "description": {
+      "intro": "A traditional sacred yantra designed for spiritual spaces, meditation and worship.",
+      "sections": [
+        {
+          "title": "About this Yantra",
+          "content": "Shree Yantra is traditionally used as a sacred geometric symbol during meditation and spiritual practices."
+        },
+        {
+          "title": "Traditional Use",
+          "content": "Traditionally associated with prosperity, abundance, focus and spiritual harmony."
+        }
+      ]
+    },
+    "productDetails": {
+      "material": "Brass",
+      "origin": "India",
+      "type": "Yantra",
+      "size": "4 x 4 inches",
+      "authenticityCertificate": true
+    },
+    "stock": {
+      "quantity": 32,
+      "status": "in_stock"
+    },
+    "shipping": {
+      "free": true,
+      "regions": ["India"],
+      "minimumOrder": 0
+    },
+    "returns": {
+      "windowDays": 7,
+      "eligibleFor": ["Damaged", "Defective", "Incorrect item"]
+    },
+    "reviews": {
+      "rating": 4.8,
+      "count": 126
+    },
+    "featured": true,
+    "status": "active"
+  },
+  {
+    "id": 2,
+    "slug": "5-mukhi-nepali-rudraksha",
+    "category": "Rudraksha",
+    "collection": "Authentic Rudraksha",
+    "title": "5 Mukhi Nepali Rudraksha",
+    "sku": "RUD-5M-NP01",
+    "badge": "Popular",
+    "pricing": {
+      "salePrice": 501,
+      "regularPrice": 699,
+      "currency": "INR",
+      "discountPercentage": 28,
+      "emi": {
+        "enabled": false
+      }
+    },
+    "image": "/products/5-mukhi-rudraksha/1.webp",
+    "images": [
+      "/products/5-mukhi-rudraksha/1.webp",
+      "/products/5-mukhi-rudraksha/2.webp",
+      "/products/5-mukhi-rudraksha/3.webp"
+    ],
+    "shortDescription": "Natural Nepali 5 Mukhi Rudraksha traditionally associated with meditation and daily spiritual practice.",
+    "description": {
+      "intro": "A natural Nepali Rudraksha selected for traditional spiritual practices.",
+      "sections": [
+        {
+          "title": "About this Rudraksha",
+          "content": "The 5 Mukhi Rudraksha is one of the most commonly used Rudraksha beads in traditional spiritual practice."
+        },
+        {
+          "title": "Traditional Association",
+          "content": "Traditionally associated with Kalagni Rudra and commonly used for meditation and daily Japa."
+        }
+      ]
+    },
+    "productDetails": {
+      "mukhi": 5,
+      "origin": "Nepal",
+      "type": "Rudraksha",
+      "grade": "Natural Nepali",
+      "authenticityCertificate": true
+    },
+    "stock": {
+      "quantity": 58,
+      "status": "in_stock"
+    },
+    "shipping": {
+      "free": true,
+      "regions": ["India"],
+      "minimumOrder": 0
+    },
+    "returns": {
+      "windowDays": 7,
+      "eligibleFor": ["Damaged", "Defective", "Incorrect item"]
+    },
+    "reviews": {
+      "rating": 4.7,
+      "count": 184
+    },
+    "featured": true,
+    "status": "active"
+  },
+  {
+    "id": 3,
+    "slug": "7-mukhi-nepali-rudraksha",
+    "category": "Rudraksha",
+    "collection": "Authentic Rudraksha",
+    "title": "7 Mukhi Nepali Rudraksha",
+    "sku": "RUD-7M-NP01",
+    "badge": "Recommended",
+    "pricing": {
+      "salePrice": 1251,
+      "regularPrice": 1599,
+      "currency": "INR",
+      "discountPercentage": 22,
+      "emi": {
+        "enabled": false
+      }
+    },
+    "image": "/products/7-mukhi-rudraksha/1.webp",
+    "images": [
+      "/products/7-mukhi-rudraksha/1.webp",
+      "/products/7-mukhi-rudraksha/2.webp"
+    ],
+    "shortDescription": "Natural 7 Mukhi Nepali Rudraksha traditionally associated with Goddess Mahalakshmi.",
+    "description": {
+      "intro": "A natural Nepali Rudraksha traditionally used for spiritual practice.",
+      "sections": [
+        {
+          "title": "Traditional Association",
+          "content": "Traditionally associated with Goddess Mahalakshmi and symbolic of abundance and prosperity."
+        },
+        {
+          "title": "Usage",
+          "content": "Suitable for traditional Japa, meditation and spiritual practices."
+        }
+      ]
+    },
+    "productDetails": {
+      "mukhi": 7,
+      "origin": "Nepal",
+      "type": "Rudraksha",
+      "grade": "Natural Nepali",
+      "authenticityCertificate": true
+    },
+    "stock": {
+      "quantity": 27,
+      "status": "in_stock"
+    },
+    "shipping": {
+      "free": true,
+      "regions": ["India"],
+      "minimumOrder": 0
+    },
+    "returns": {
+      "windowDays": 7,
+      "eligibleFor": ["Damaged", "Defective", "Incorrect item"]
+    },
+    "reviews": {
+      "rating": 4.8,
+      "count": 92
+    },
+    "featured": true,
+    "status": "active"
+  },
+  {
+    "id": 4,
+    "slug": "8-mukhi-nepali-rudraksha",
+    "category": "Rudraksha",
+    "collection": "Premium Rudraksha",
+    "title": "8 Mukhi Nepali Rudraksha",
+    "sku": "RUD-8M-NP01",
+    "badge": "Premium",
+    "pricing": {
+      "salePrice": 3999,
+      "regularPrice": 4999,
+      "currency": "INR",
+      "discountPercentage": 20,
+      "emi": {
+        "enabled": true,
+        "startingFrom": 1333,
+        "options": [3]
+      }
+    },
+    "image": "/products/8-mukhi-rudraksha/1.webp",
+    "images": [
+      "/products/8-mukhi-rudraksha/1.webp",
+      "/products/8-mukhi-rudraksha/2.webp",
+      "/products/8-mukhi-rudraksha/3.webp"
+    ],
+    "shortDescription": "Premium natural 8 Mukhi Nepali Rudraksha traditionally associated with Lord Ganesha.",
+    "description": {
+      "intro": "A premium Nepali Rudraksha selected for collectors and traditional spiritual practice.",
+      "sections": [
+        {
+          "title": "Traditional Association",
+          "content": "Traditionally associated with Lord Ganesha and symbolic of removing obstacles."
+        },
+        {
+          "title": "Selection",
+          "content": "Each bead is inspected for appearance, structure and overall quality before dispatch."
+        }
+      ]
+    },
+    "productDetails": {
+      "mukhi": 8,
+      "origin": "Nepal",
+      "type": "Rudraksha",
+      "grade": "Premium Natural Nepali",
+      "authenticityCertificate": true
+    },
+    "stock": {
+      "quantity": 12,
+      "status": "in_stock"
+    },
+    "shipping": {
+      "free": true,
+      "regions": ["India"],
+      "minimumOrder": 0
+    },
+    "returns": {
+      "windowDays": 7,
+      "eligibleFor": ["Damaged", "Defective", "Incorrect item"]
+    },
+    "reviews": {
+      "rating": 4.9,
+      "count": 47
+    },
+    "featured": true,
+    "status": "active"
+  },
+  {
+    "id": 5,
+    "slug": "sawan-maha-set-5-7-8-mukhi-rudraksha",
+    "category": "Rudraksha",
+    "collection": "Sawan Special 2026",
+    "title": "Sawan Maha Set — 5, 7 & 8 Mukhi Rudraksha",
+    "sku": "COMBO-SW02",
+    "badge": "Sawan Special",
+    "pricing": {
+      "salePrice": 9999,
+      "regularPrice": 10198,
+      "currency": "INR",
+      "discountPercentage": 2,
+      "emi": {
+        "enabled": true,
+        "startingFrom": 1316,
+        "options": [3, 6]
+      }
+    },
+    "image": "/products/sawan-maha-set/1.webp",
+    "images": [
+      "/products/sawan-maha-set/1.webp",
+      "/products/sawan-maha-set/2.webp",
+      "/products/sawan-maha-set/3.webp",
+      "/products/sawan-maha-set/4.webp"
+    ],
+    "shortDescription": "A traditional set containing natural 5, 7 and 8 Mukhi Nepali Rudraksha beads.",
+    "description": {
+      "intro": "A curated Rudraksha set combining three traditionally significant Mukhi varieties.",
+      "sections": [
+        {
+          "title": "What's in this set",
+          "content": "Natural 8 Mukhi, 7 Mukhi and 5 Mukhi Nepali Rudraksha beads."
+        },
+        {
+          "title": "Why this set",
+          "content": "A traditional combination representing Ganesha, Lakshmi and everyday spiritual practice."
+        }
+      ]
+    },
+    "productDetails": {
+      "origin": "Nepal",
+      "type": "Rudraksha Combo",
+      "grade": "Natural Nepali",
+      "authenticityCertificate": true,
+      "certificateOptions": true
+    },
+    "stock": {
+      "quantity": 18,
+      "status": "in_stock"
+    },
+    "shipping": {
+      "free": true,
+      "regions": ["India"],
+      "minimumOrder": 0
+    },
+    "returns": {
+      "windowDays": 7,
+      "eligibleFor": ["Damaged", "Defective", "Incorrect item"]
+    },
+    "reviews": {
+      "rating": 4.9,
+      "count": 68
+    },
+    "featured": true,
+    "status": "active"
+  },
+  {
+    "id": 6,
+    "slug": "natural-yellow-sapphire",
+    "category": "Gemstone",
+    "collection": "Premium Gemstones",
+    "title": "Natural Yellow Sapphire",
+    "sku": "GEM-YEL-S01",
+    "badge": "Premium",
+    "pricing": {
+      "salePrice": 15500,
+      "regularPrice": 18000,
+      "currency": "INR",
+      "discountPercentage": 14,
+      "emi": {
+        "enabled": true,
+        "startingFrom": 2583,
+        "options": [6]
+      }
+    },
+    "image": "/products/yellow-sapphire/1.webp",
+    "images": [
+      "/products/yellow-sapphire/1.webp",
+      "/products/yellow-sapphire/2.webp",
+      "/products/yellow-sapphire/3.webp"
+    ],
+    "shortDescription": "A natural Yellow Sapphire selected according to traditional Vedic astrology principles.",
+    "description": {
+      "intro": "A natural gemstone traditionally associated with Jupiter.",
+      "sections": [
+        {
+          "title": "About the Stone",
+          "content": "Yellow Sapphire is traditionally associated with Jupiter and is commonly used in Vedic astrology practices."
+        },
+        {
+          "title": "Selection",
+          "content": "Gemstones should be evaluated for authenticity, colour, clarity, cut and suitability before purchase."
+        }
+      ]
+    },
+    "productDetails": {
+      "origin": "Sri Lanka",
+      "type": "Yellow Sapphire",
+      "weight": "5.25 carat",
+      "certificate": true,
+      "authenticityCertificate": true
+    },
+    "stock": {
+      "quantity": 5,
+      "status": "in_stock"
+    },
+    "shipping": {
+      "free": true,
+      "regions": ["India"],
+      "minimumOrder": 0
+    },
+    "returns": {
+      "windowDays": 7,
+      "eligibleFor": ["Damaged", "Defective", "Incorrect item"]
+    },
+    "reviews": {
+      "rating": 4.9,
+      "count": 36
+    },
+    "featured": true,
+    "status": "active"
+  },
+  {
+    "id": 7,
+    "slug": "natural-red-coral",
+    "category": "Gemstone",
+    "collection": "Navratna Gemstones",
+    "title": "Natural Red Coral",
+    "sku": "GEM-COR-01",
+    "badge": "Popular",
+    "pricing": {
+      "salePrice": 6500,
+      "regularPrice": 7999,
+      "currency": "INR",
+      "discountPercentage": 19,
+      "emi": {
+        "enabled": true,
+        "startingFrom": 2167,
+        "options": [3]
+      }
+    },
+    "image": "/products/red-coral/1.webp",
+    "images": ["/products/red-coral/1.webp", "/products/red-coral/2.webp"],
+    "shortDescription": "Natural Red Coral traditionally associated with Mars in Vedic astrology.",
+    "description": {
+      "intro": "A natural Red Coral gemstone selected for traditional astrological use.",
+      "sections": [
+        {
+          "title": "Traditional Association",
+          "content": "Red Coral is traditionally associated with Mars."
+        }
+      ]
+    },
+    "productDetails": {
+      "type": "Red Coral",
+      "origin": "Italy",
+      "weight": "6.10 carat",
+      "certificate": true,
+      "authenticityCertificate": true
+    },
+    "stock": {
+      "quantity": 7,
+      "status": "in_stock"
+    },
+    "shipping": {
+      "free": true,
+      "regions": ["India"],
+      "minimumOrder": 0
+    },
+    "returns": {
+      "windowDays": 7,
+      "eligibleFor": ["Damaged", "Defective", "Incorrect item"]
+    },
+    "reviews": {
+      "rating": 4.7,
+      "count": 51
+    },
+    "featured": false,
+    "status": "active"
+  },
+  {
+    "id": 8,
+    "slug": "natural-blue-sapphire",
+    "category": "Gemstone",
+    "collection": "Premium Gemstones",
+    "title": "Natural Blue Sapphire",
+    "sku": "GEM-BLU-S01",
+    "badge": "Luxury",
+    "pricing": {
+      "salePrice": 28500,
+      "regularPrice": 33000,
+      "currency": "INR",
+      "discountPercentage": 14,
+      "emi": {
+        "enabled": true,
+        "startingFrom": 4750,
+        "options": [6]
+      }
+    },
+    "image": "/products/blue-sapphire/1.webp",
+    "images": [
+      "/products/blue-sapphire/1.webp",
+      "/products/blue-sapphire/2.webp",
+      "/products/blue-sapphire/3.webp"
+    ],
+    "shortDescription": "Natural Blue Sapphire traditionally associated with Saturn.",
+    "description": {
+      "intro": "A premium gemstone selected for traditional Vedic astrology practices.",
+      "sections": [
+        {
+          "title": "Traditional Association",
+          "content": "Blue Sapphire is traditionally associated with Saturn."
+        },
+        {
+          "title": "Important Note",
+          "content": "Astrological gemstones should be selected based on individual consultation and suitability."
+        }
+      ]
+    },
+    "productDetails": {
+      "type": "Blue Sapphire",
+      "origin": "Sri Lanka",
+      "weight": "3.20 carat",
+      "certificate": true,
+      "authenticityCertificate": true
+    },
+    "stock": {
+      "quantity": 3,
+      "status": "low_stock"
+    },
+    "shipping": {
+      "free": true,
+      "regions": ["India"],
+      "minimumOrder": 0
+    },
+    "returns": {
+      "windowDays": 7,
+      "eligibleFor": ["Damaged", "Defective", "Incorrect item"]
+    },
+    "reviews": {
+      "rating": 4.9,
+      "count": 29
+    },
+    "featured": true,
+    "status": "active"
+  },
+  {
+    "id": 9,
+    "slug": "natural-emerald-panna",
+    "category": "Gemstone",
+    "collection": "Navratna Gemstones",
+    "title": "Natural Emerald Panna",
+    "sku": "GEM-EMR-01",
+    "badge": "Premium",
+    "pricing": {
+      "salePrice": 12500,
+      "regularPrice": 14999,
+      "currency": "INR",
+      "discountPercentage": 17,
+      "emi": {
+        "enabled": true,
+        "startingFrom": 4167,
+        "options": [3]
+      }
+    },
+    "image": "/products/emerald/1.webp",
+    "images": ["/products/emerald/1.webp", "/products/emerald/2.webp"],
+    "shortDescription": "Natural Emerald traditionally associated with Mercury.",
+    "description": {
+      "intro": "A natural green gemstone selected for traditional astrological practices.",
+      "sections": [
+        {
+          "title": "Traditional Association",
+          "content": "Emerald is traditionally associated with Mercury."
+        }
+      ]
+    },
+    "productDetails": {
+      "type": "Emerald",
+      "origin": "Zambia",
+      "weight": "4.15 carat",
+      "certificate": true,
+      "authenticityCertificate": true
+    },
+    "stock": {
+      "quantity": 9,
+      "status": "in_stock"
+    },
+    "shipping": {
+      "free": true,
+      "regions": ["India"],
+      "minimumOrder": 0
+    },
+    "returns": {
+      "windowDays": 7,
+      "eligibleFor": ["Damaged", "Defective", "Incorrect item"]
+    },
+    "reviews": {
+      "rating": 4.8,
+      "count": 34
+    },
+    "featured": false,
+    "status": "active"
+  },
+  {
+    "id": 10,
+    "slug": "natural-pearl-moti",
+    "category": "Gemstone",
+    "collection": "Navratna Gemstones",
+    "title": "Natural Pearl Moti",
+    "sku": "GEM-PRL-01",
+    "badge": "Classic",
+    "pricing": {
+      "salePrice": 4200,
+      "regularPrice": 5200,
+      "currency": "INR",
+      "discountPercentage": 19,
+      "emi": {
+        "enabled": false
+      }
+    },
+    "image": "/products/pearl/1.webp",
+    "images": ["/products/pearl/1.webp", "/products/pearl/2.webp"],
+    "shortDescription": "Natural Pearl traditionally associated with the Moon.",
+    "description": {
+      "intro": "A natural pearl selected for traditional astrological and spiritual practices.",
+      "sections": [
+        {
+          "title": "Traditional Association",
+          "content": "Pearl is traditionally associated with the Moon."
+        }
+      ]
+    },
+    "productDetails": {
+      "type": "Pearl",
+      "origin": "South Sea",
+      "weight": "5.00 carat",
+      "certificate": true,
+      "authenticityCertificate": true
+    },
+    "stock": {
+      "quantity": 14,
+      "status": "in_stock"
+    },
+    "shipping": {
+      "free": true,
+      "regions": ["India"],
+      "minimumOrder": 0
+    },
+    "returns": {
+      "windowDays": 7,
+      "eligibleFor": ["Damaged", "Defective", "Incorrect item"]
+    },
+    "reviews": {
+      "rating": 4.6,
+      "count": 27
+    },
+    "featured": false,
+    "status": "active"
+  },
+  {
+    "id": 11,
+    "slug": "108-bead-tulsi-mala",
+    "category": "Mala",
+    "collection": "Spiritual Malas",
+    "title": "108 Bead Tulsi Mala",
+    "sku": "MALA-TUL-108",
+    "badge": "Organic",
+    "pricing": {
+      "salePrice": 350,
+      "regularPrice": 499,
+      "currency": "INR",
+      "discountPercentage": 30,
+      "emi": {
+        "enabled": false
+      }
+    },
+    "image": "/products/tulsi-mala/1.webp",
+    "images": ["/products/tulsi-mala/1.webp", "/products/tulsi-mala/2.webp"],
+    "shortDescription": "Hand-knotted 108 bead Tulsi Mala for traditional Japa and meditation.",
+    "description": {
+      "intro": "A traditional Tulsi Mala designed for daily spiritual practice.",
+      "sections": [
+        {
+          "title": "Product Details",
+          "content": "The mala contains 108 Tulsi beads and is traditionally used for Japa and meditation."
+        }
+      ]
+    },
+    "productDetails": {
+      "material": "Tulsi Wood",
+      "beads": 108,
+      "origin": "India",
+      "type": "Mala",
+      "handmade": true
+    },
+    "stock": {
+      "quantity": 76,
+      "status": "in_stock"
+    },
+    "shipping": {
+      "free": true,
+      "regions": ["India"],
+      "minimumOrder": 0
+    },
+    "returns": {
+      "windowDays": 7,
+      "eligibleFor": ["Damaged", "Defective", "Incorrect item"]
+    },
+    "reviews": {
+      "rating": 4.7,
+      "count": 109
+    },
+    "featured": true,
+    "status": "active"
+  },
+  {
+    "id": 12,
+    "slug": "rudraksha-japa-mala-108-beads",
+    "category": "Mala",
+    "collection": "Spiritual Malas",
+    "title": "5 Mukhi Rudraksha Japa Mala",
+    "sku": "MALA-RUD-108",
+    "badge": "Bestseller",
+    "pricing": {
+      "salePrice": 899,
+      "regularPrice": 1199,
+      "currency": "INR",
+      "discountPercentage": 25,
+      "emi": {
+        "enabled": false
+      }
+    },
+    "image": "/products/rudraksha-mala/1.webp",
+    "images": [
+      "/products/rudraksha-mala/1.webp",
+      "/products/rudraksha-mala/2.webp",
+      "/products/rudraksha-mala/3.webp"
+    ],
+    "shortDescription": "108 bead Rudraksha Mala suitable for traditional Japa and meditation.",
+    "description": {
+      "intro": "A traditional Rudraksha Mala crafted for spiritual practice.",
+      "sections": [
+        {
+          "title": "Usage",
+          "content": "Traditionally used for mantra Japa, meditation and daily spiritual practice."
+        }
+      ]
+    },
+    "productDetails": {
+      "beads": 108,
+      "mukhi": 5,
+      "origin": "Nepal",
+      "type": "Rudraksha Mala",
+      "authenticityCertificate": true
+    },
+    "stock": {
+      "quantity": 41,
+      "status": "in_stock"
+    },
+    "shipping": {
+      "free": true,
+      "regions": ["India"],
+      "minimumOrder": 0
+    },
+    "returns": {
+      "windowDays": 7,
+      "eligibleFor": ["Damaged", "Defective", "Incorrect item"]
+    },
+    "reviews": {
+      "rating": 4.8,
+      "count": 87
+    },
+    "featured": true,
+    "status": "active"
+  },
+  {
+    "id": 13,
+    "slug": "navgraha-pooja-kit",
+    "category": "Pooja Samagri",
+    "collection": "Pooja Essentials",
+    "title": "Navgraha Pooja Kit",
+    "sku": "POOJA-NG01",
+    "badge": "Recommended",
+    "pricing": {
+      "salePrice": 1251,
+      "regularPrice": 1599,
+      "currency": "INR",
+      "discountPercentage": 22,
+      "emi": {
+        "enabled": false
+      }
+    },
+    "image": "/products/navgraha-kit/1.webp",
+    "images": [
+      "/products/navgraha-kit/1.webp",
+      "/products/navgraha-kit/2.webp",
+      "/products/navgraha-kit/3.webp"
+    ],
+    "shortDescription": "Essential pooja items prepared for traditional Navgraha worship.",
+    "description": {
+      "intro": "A convenient collection of traditional pooja essentials.",
+      "sections": [
+        {
+          "title": "What's Included",
+          "content": "A selection of commonly used items for traditional Navgraha worship."
+        },
+        {
+          "title": "Traditional Use",
+          "content": "Designed for use during traditional Navgraha-related rituals and worship."
+        }
+      ]
+    },
+    "productDetails": {
+      "type": "Pooja Kit",
+      "origin": "India",
+      "items": 18,
+      "packaging": "Traditional"
+    },
+    "stock": {
+      "quantity": 36,
+      "status": "in_stock"
+    },
+    "shipping": {
+      "free": true,
+      "regions": ["India"],
+      "minimumOrder": 0
+    },
+    "returns": {
+      "windowDays": 7,
+      "eligibleFor": ["Damaged", "Defective", "Incorrect item"]
+    },
+    "reviews": {
+      "rating": 4.6,
+      "count": 71
+    },
+    "featured": true,
+    "status": "active"
+  },
+  {
+    "id": 14,
+    "slug": "navratna-pooja-kit",
+    "category": "Pooja Samagri",
+    "collection": "Pooja Essentials",
+    "title": "Navratna Pooja Kit",
+    "sku": "POOJA-NR01",
+    "badge": "New",
+    "pricing": {
+      "salePrice": 899,
+      "regularPrice": 1199,
+      "currency": "INR",
+      "discountPercentage": 25,
+      "emi": {
+        "enabled": false
+      }
+    },
+    "image": "/products/navratna-kit/1.webp",
+    "images": [
+      "/products/navratna-kit/1.webp",
+      "/products/navratna-kit/2.webp"
+    ],
+    "shortDescription": "A traditional pooja collection inspired by the nine planetary gemstones.",
+    "description": {
+      "intro": "A decorative and spiritual kit designed around the traditional Navratna concept.",
+      "sections": [
+        {
+          "title": "About the Kit",
+          "content": "A curated set of traditional pooja and spiritual items."
+        }
+      ]
+    },
+    "productDetails": {
+      "type": "Pooja Kit",
+      "origin": "India",
+      "packaging": "Gift Box"
+    },
+    "stock": {
+      "quantity": 44,
+      "status": "in_stock"
+    },
+    "shipping": {
+      "free": true,
+      "regions": ["India"],
+      "minimumOrder": 0
+    },
+    "returns": {
+      "windowDays": 7,
+      "eligibleFor": ["Damaged", "Defective", "Incorrect item"]
+    },
+    "reviews": {
+      "rating": 4.5,
+      "count": 18
+    },
+    "featured": false,
+    "status": "active"
+  },
+  {
+    "id": 15,
+    "slug": "brass-nataraja-idol",
+    "category": "Spiritual",
+    "collection": "Divine Idols",
+    "title": "Brass Nataraja Idol",
+    "sku": "IDOL-NAT-01",
+    "badge": "Artisan",
+    "pricing": {
+      "salePrice": 3100,
+      "regularPrice": 3999,
+      "currency": "INR",
+      "discountPercentage": 22,
+      "emi": {
+        "enabled": true,
+        "startingFrom": 1033,
+        "options": [3]
+      }
+    },
+    "image": "/products/nataraja/1.webp",
+    "images": [
+      "/products/nataraja/1.webp",
+      "/products/nataraja/2.webp",
+      "/products/nataraja/3.webp"
+    ],
+    "shortDescription": "Intricately crafted brass Nataraja idol representing the cosmic dance of Lord Shiva.",
+    "description": {
+      "intro": "A traditional brass idol suitable for home temples and spiritual spaces.",
+      "sections": [
+        {
+          "title": "Craftsmanship",
+          "content": "The idol is designed with traditional Nataraja symbolism and detailed brass craftsmanship."
+        },
+        {
+          "title": "Placement",
+          "content": "Suitable for traditional home temples, meditation spaces and spiritual decor."
+        }
+      ]
+    },
+    "productDetails": {
+      "material": "Brass",
+      "origin": "India",
+      "height": "8 inches",
+      "type": "Idol",
+      "handcrafted": true
+    },
+    "stock": {
+      "quantity": 11,
+      "status": "in_stock"
+    },
+    "shipping": {
+      "free": true,
+      "regions": ["India"],
+      "minimumOrder": 0
+    },
+    "returns": {
+      "windowDays": 7,
+      "eligibleFor": ["Damaged", "Defective", "Incorrect item"]
+    },
+    "reviews": {
+      "rating": 4.8,
+      "count": 43
+    },
+    "featured": true,
+    "status": "active"
+  },
+  {
+    "id": 16,
+    "slug": "brass-lakshmi-ganesh-idol",
+    "category": "Spiritual",
+    "collection": "Divine Idols",
+    "title": "Brass Lakshmi Ganesh Idol",
+    "sku": "IDOL-LG-01",
+    "badge": "Festive",
+    "pricing": {
+      "salePrice": 2200,
+      "regularPrice": 2899,
+      "currency": "INR",
+      "discountPercentage": 24,
+      "emi": {
+        "enabled": false
+      }
+    },
+    "image": "/products/lakshmi-ganesh/1.webp",
+    "images": [
+      "/products/lakshmi-ganesh/1.webp",
+      "/products/lakshmi-ganesh/2.webp"
+    ],
+    "shortDescription": "Traditional brass Lakshmi Ganesh idol for home temple and festive worship.",
+    "description": {
+      "intro": "A handcrafted brass idol pair representing Goddess Lakshmi and Lord Ganesha.",
+      "sections": [
+        {
+          "title": "Traditional Use",
+          "content": "Traditionally placed in home temples and worship spaces."
+        }
+      ]
+    },
+    "productDetails": {
+      "material": "Brass",
+      "origin": "India",
+      "height": "6 inches",
+      "type": "Idol",
+      "handcrafted": true
+    },
+    "stock": {
+      "quantity": 21,
+      "status": "in_stock"
+    },
+    "shipping": {
+      "free": true,
+      "regions": ["India"],
+      "minimumOrder": 0
+    },
+    "returns": {
+      "windowDays": 7,
+      "eligibleFor": ["Damaged", "Defective", "Incorrect item"]
+    },
+    "reviews": {
+      "rating": 4.8,
+      "count": 61
+    },
+    "featured": true,
+    "status": "active"
+  },
+  {
+    "id": 17,
+    "slug": "copper-surya-yantra",
+    "category": "Yantra",
+    "collection": "Sacred Yantras",
+    "title": "Copper Surya Yantra",
+    "sku": "YANTRA-SUR-01",
+    "badge": "Spiritual",
+    "pricing": {
+      "salePrice": 799,
+      "regularPrice": 999,
+      "currency": "INR",
+      "discountPercentage": 20,
+      "emi": {
+        "enabled": false
+      }
+    },
+    "image": "/products/surya-yantra/1.webp",
+    "images": [
+      "/products/surya-yantra/1.webp",
+      "/products/surya-yantra/2.webp"
+    ],
+    "shortDescription": "Traditional copper Surya Yantra designed for spiritual practice and worship.",
+    "description": {
+      "intro": "A copper yantra associated with traditional Surya worship.",
+      "sections": [
+        {
+          "title": "Traditional Use",
+          "content": "Traditionally used during Surya-related spiritual practices and worship."
+        }
+      ]
+    },
+    "productDetails": {
+      "material": "Copper",
+      "origin": "India",
+      "size": "4 x 4 inches",
+      "type": "Yantra"
+    },
+    "stock": {
+      "quantity": 42,
+      "status": "in_stock"
+    },
+    "shipping": {
+      "free": true,
+      "regions": ["India"],
+      "minimumOrder": 0
+    },
+    "returns": {
+      "windowDays": 7,
+      "eligibleFor": ["Damaged", "Defective", "Incorrect item"]
+    },
+    "reviews": {
+      "rating": 4.6,
+      "count": 33
+    },
+    "featured": false,
+    "status": "active"
+  },
+  {
+    "id": 18,
+    "slug": "copper-shani-yantra",
+    "category": "Yantra",
+    "collection": "Sacred Yantras",
+    "title": "Copper Shani Yantra",
+    "sku": "YANTRA-SHA-01",
+    "badge": "Popular",
+    "pricing": {
+      "salePrice": 699,
+      "regularPrice": 899,
+      "currency": "INR",
+      "discountPercentage": 22,
+      "emi": {
+        "enabled": false
+      }
+    },
+    "image": "/products/shani-yantra/1.webp",
+    "images": [
+      "/products/shani-yantra/1.webp",
+      "/products/shani-yantra/2.webp"
+    ],
+    "shortDescription": "Copper Shani Yantra for traditional Shani worship and spiritual practices.",
+    "description": {
+      "intro": "A traditional copper yantra associated with Shani worship.",
+      "sections": [
+        {
+          "title": "Traditional Use",
+          "content": "Traditionally used during Shani-related worship and spiritual practices."
+        }
+      ]
+    },
+    "productDetails": {
+      "material": "Copper",
+      "origin": "India",
+      "size": "4 x 4 inches",
+      "type": "Yantra"
+    },
+    "stock": {
+      "quantity": 39,
+      "status": "in_stock"
+    },
+    "shipping": {
+      "free": true,
+      "regions": ["India"],
+      "minimumOrder": 0
+    },
+    "returns": {
+      "windowDays": 7,
+      "eligibleFor": ["Damaged", "Defective", "Incorrect item"]
+    },
+    "reviews": {
+      "rating": 4.7,
+      "count": 44
+    },
+    "featured": false,
+    "status": "active"
+  },
+  {
+    "id": 19,
+    "slug": "gomed-hessonite-garnet",
+    "category": "Gemstone",
+    "collection": "Navratna Gemstones",
+    "title": "Natural Hessonite Gomed",
+    "sku": "GEM-GOM-01",
+    "badge": "Astrology",
+    "pricing": {
+      "salePrice": 3800,
+      "regularPrice": 4500,
+      "currency": "INR",
+      "discountPercentage": 16,
+      "emi": {
+        "enabled": false
+      }
+    },
+    "image": "/products/gomed/1.webp",
+    "images": ["/products/gomed/1.webp", "/products/gomed/2.webp"],
+    "shortDescription": "Natural Hessonite Garnet traditionally associated with Rahu.",
+    "description": {
+      "intro": "A natural Hessonite Garnet selected for traditional astrological use.",
+      "sections": [
+        {
+          "title": "Traditional Association",
+          "content": "Hessonite Garnet is traditionally associated with Rahu."
+        }
+      ]
+    },
+    "productDetails": {
+      "type": "Hessonite Garnet",
+      "origin": "Sri Lanka",
+      "weight": "5.50 carat",
+      "certificate": true,
+      "authenticityCertificate": true
+    },
+    "stock": {
+      "quantity": 10,
+      "status": "in_stock"
+    },
+    "shipping": {
+      "free": true,
+      "regions": ["India"],
+      "minimumOrder": 0
+    },
+    "returns": {
+      "windowDays": 7,
+      "eligibleFor": ["Damaged", "Defective", "Incorrect item"]
+    },
+    "reviews": {
+      "rating": 4.6,
+      "count": 22
+    },
+    "featured": false,
+    "status": "active"
+  },
+  {
+    "id": 20,
+    "slug": "cat-eye-lehsunia",
+    "category": "Gemstone",
+    "collection": "Navratna Gemstones",
+    "title": "Natural Cat's Eye Lehsunia",
+    "sku": "GEM-CAT-01",
+    "badge": "Rare",
+    "pricing": {
+      "salePrice": 7200,
+      "regularPrice": 8500,
+      "currency": "INR",
+      "discountPercentage": 15,
+      "emi": {
+        "enabled": true,
+        "startingFrom": 2400,
+        "options": [3]
+      }
+    },
+    "image": "/products/cat-eye/1.webp",
+    "images": ["/products/cat-eye/1.webp", "/products/cat-eye/2.webp"],
+    "shortDescription": "Natural Cat's Eye gemstone traditionally associated with Ketu.",
+    "description": {
+      "intro": "A natural Cat's Eye gemstone selected for traditional astrological practices.",
+      "sections": [
+        {
+          "title": "Traditional Association",
+          "content": "Cat's Eye is traditionally associated with Ketu."
+        }
+      ]
+    },
+    "productDetails": {
+      "type": "Cat's Eye",
+      "origin": "Sri Lanka",
+      "weight": "4.75 carat",
+      "certificate": true,
+      "authenticityCertificate": true
+    },
+    "stock": {
+      "quantity": 6,
+      "status": "in_stock"
+    },
+    "shipping": {
+      "free": true,
+      "regions": ["India"],
+      "minimumOrder": 0
+    },
+    "returns": {
+      "windowDays": 7,
+      "eligibleFor": ["Damaged", "Defective", "Incorrect item"]
+    },
+    "reviews": {
+      "rating": 4.8,
+      "count": 19
+    },
+    "featured": false,
+    "status": "active"
+  },
+  {
+    "id": 21,
+    "slug": "gaumukhi-rudraksha-mala",
+    "category": "Mala",
+    "collection": "Spiritual Malas",
+    "title": "Gaumukhi Rudraksha Japa Mala",
+    "sku": "MALA-GMK-01",
+    "badge": "Traditional",
+    "pricing": {
+      "salePrice": 1250,
+      "regularPrice": 1599,
+      "currency": "INR",
+      "discountPercentage": 22,
+      "emi": {
+        "enabled": false
+      }
+    },
+    "image": "/products/gaumukhi-mala/1.webp",
+    "images": [
+      "/products/gaumukhi-mala/1.webp",
+      "/products/gaumukhi-mala/2.webp"
+    ],
+    "shortDescription": "Traditional Gaumukhi Japa Mala pouch with Rudraksha beads.",
+    "description": {
+      "intro": "A traditional Japa Mala setup designed for mantra practice.",
+      "sections": [
+        {
+          "title": "Usage",
+          "content": "Designed to keep the Japa Mala protected while performing mantra recitation."
+        }
+      ]
+    },
+    "productDetails": {
+      "material": "Rudraksha and Cotton",
+      "origin": "India",
+      "type": "Japa Mala",
+      "beads": 108
+    },
+    "stock": {
+      "quantity": 29,
+      "status": "in_stock"
+    },
+    "shipping": {
+      "free": true,
+      "regions": ["India"],
+      "minimumOrder": 0
+    },
+    "returns": {
+      "windowDays": 7,
+      "eligibleFor": ["Damaged", "Defective", "Incorrect item"]
+    },
+    "reviews": {
+      "rating": 4.7,
+      "count": 38
+    },
+    "featured": false,
+    "status": "active"
+  },
+  {
+    "id": 22,
+    "slug": "brass-dakshinamurti-idol",
+    "category": "Spiritual",
+    "collection": "Divine Idols",
+    "title": "Brass Dakshinamurti Idol",
+    "sku": "IDOL-DAK-01",
+    "badge": "New",
+    "pricing": {
+      "salePrice": 4200,
+      "regularPrice": 5200,
+      "currency": "INR",
+      "discountPercentage": 19,
+      "emi": {
+        "enabled": true,
+        "startingFrom": 1400,
+        "options": [3]
+      }
+    },
+    "image": "/products/dakshinamurti/1.webp",
+    "images": [
+      "/products/dakshinamurti/1.webp",
+      "/products/dakshinamurti/2.webp"
+    ],
+    "shortDescription": "Detailed brass Dakshinamurti idol for traditional spiritual spaces.",
+    "description": {
+      "intro": "A traditionally styled brass idol suitable for home temples and spiritual spaces.",
+      "sections": [
+        {
+          "title": "Craftsmanship",
+          "content": "Detailed brass craftsmanship inspired by traditional Indian devotional art."
+        }
+      ]
+    },
+    "productDetails": {
+      "material": "Brass",
+      "origin": "India",
+      "height": "9 inches",
+      "type": "Idol",
+      "handcrafted": true
+    },
+    "stock": {
+      "quantity": 8,
+      "status": "in_stock"
+    },
+    "shipping": {
+      "free": true,
+      "regions": ["India"],
+      "minimumOrder": 0
+    },
+    "returns": {
+      "windowDays": 7,
+      "eligibleFor": ["Damaged", "Defective", "Incorrect item"]
+    },
+    "reviews": {
+      "rating": 4.9,
+      "count": 17
+    },
+    "featured": false,
+    "status": "active"
+  },
+  {
+    "id": 23,
+    "slug": "rudraksha-shivling",
+    "category": "Spiritual",
+    "collection": "Shiva Collection",
+    "title": "Rudraksha Shivling",
+    "sku": "SHIV-RUD-01",
+    "badge": "Sacred",
+    "pricing": {
+      "salePrice": 2100,
+      "regularPrice": 2699,
+      "currency": "INR",
+      "discountPercentage": 22,
+      "emi": {
+        "enabled": false
+      }
+    },
+    "image": "/products/rudraksha-shivling/1.webp",
+    "images": [
+      "/products/rudraksha-shivling/1.webp",
+      "/products/rudraksha-shivling/2.webp"
+    ],
+    "shortDescription": "A sacred decorative Shivling crafted using traditional Rudraksha elements.",
+    "description": {
+      "intro": "A devotional piece designed for spiritual spaces and traditional worship.",
+      "sections": [
+        {
+          "title": "Traditional Use",
+          "content": "Suitable for devotional spaces, meditation rooms and traditional worship."
+        }
+      ]
+    },
+    "productDetails": {
+      "material": "Rudraksha and natural materials",
+      "origin": "India",
+      "type": "Shivling"
+    },
+    "stock": {
+      "quantity": 16,
+      "status": "in_stock"
+    },
+    "shipping": {
+      "free": true,
+      "regions": ["India"],
+      "minimumOrder": 0
+    },
+    "returns": {
+      "windowDays": 7,
+      "eligibleFor": ["Damaged", "Defective", "Incorrect item"]
+    },
+    "reviews": {
+      "rating": 4.8,
+      "count": 24
+    },
+    "featured": true,
+    "status": "active"
+  },
+  {
+    "id": 24,
+    "slug": "pooja-thali-brass-set",
+    "category": "Pooja Samagri",
+    "collection": "Pooja Essentials",
+    "title": "Brass Pooja Thali Set",
+    "sku": "POOJA-THALI-01",
+    "badge": "Bestseller",
+    "pricing": {
+      "salePrice": 1750,
+      "regularPrice": 2299,
+      "currency": "INR",
+      "discountPercentage": 24,
+      "emi": {
+        "enabled": false
+      }
+    },
+    "image": "/products/pooja-thali/1.webp",
+    "images": [
+      "/products/pooja-thali/1.webp",
+      "/products/pooja-thali/2.webp",
+      "/products/pooja-thali/3.webp"
+    ],
+    "shortDescription": "Traditional brass pooja thali set for daily worship and festive occasions.",
+    "description": {
+      "intro": "A traditional brass pooja thali collection suitable for home worship.",
+      "sections": [
+        {
+          "title": "What's Included",
+          "content": "Brass thali with traditional pooja accessories."
+        },
+        {
+          "title": "Use",
+          "content": "Suitable for daily puja, festivals and devotional ceremonies."
+        }
+      ]
+    },
+    "productDetails": {
+      "material": "Brass",
+      "origin": "India",
+      "type": "Pooja Thali",
+      "items": 7
+    },
+    "stock": {
+      "quantity": 31,
+      "status": "in_stock"
+    },
+    "shipping": {
+      "free": true,
+      "regions": ["India"],
+      "minimumOrder": 0
+    },
+    "returns": {
+      "windowDays": 7,
+      "eligibleFor": ["Damaged", "Defective", "Incorrect item"]
+    },
+    "reviews": {
+      "rating": 4.8,
+      "count": 73
+    },
+    "featured": true,
+    "status": "active"
+  },
+  {
+    "id": 25,
+    "slug": "sphatik-shri-yantra",
+    "category": "Yantra",
+    "collection": "Premium Spiritual Collection",
+    "title": "Sphatik Shri Yantra",
+    "sku": "YANTRA-SPH-01",
+    "badge": "Premium",
+    "pricing": {
+      "salePrice": 2999,
+      "regularPrice": 3799,
+      "currency": "INR",
+      "discountPercentage": 21,
+      "emi": {
+        "enabled": true,
+        "startingFrom": 999,
+        "options": [3]
+      }
+    },
+    "image": "/products/sphatik-yantra/1.webp",
+    "images": [
+      "/products/sphatik-yantra/1.webp",
+      "/products/sphatik-yantra/2.webp",
+      "/products/sphatik-yantra/3.webp"
+    ],
+    "shortDescription": "Premium Sphatik Shri Yantra designed for traditional worship and meditation spaces.",
+    "description": {
+      "intro": "A premium crystal-inspired Shri Yantra for spiritual spaces.",
+      "sections": [
+        {
+          "title": "Traditional Use",
+          "content": "Traditionally placed in worship spaces and used during meditation and spiritual practices."
+        },
+        {
+          "title": "Care",
+          "content": "Keep the product clean and handle carefully to preserve its finish."
+        }
+      ]
+    },
+    "productDetails": {
+      "material": "Sphatik",
+      "origin": "India",
+      "size": "3 inches",
+      "type": "Yantra",
+      "authenticityCertificate": true
+    },
+    "stock": {
+      "quantity": 9,
+      "status": "in_stock"
+    },
+    "shipping": {
+      "free": true,
+      "regions": ["India"],
+      "minimumOrder": 0
+    },
+    "returns": {
+      "windowDays": 7,
+      "eligibleFor": ["Damaged", "Defective", "Incorrect item"]
+    },
+    "reviews": {
+      "rating": 4.9,
+      "count": 31
+    },
+    "featured": true,
+    "status": "active"
+  }
+]

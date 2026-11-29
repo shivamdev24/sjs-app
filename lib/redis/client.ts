@@ -1,16 +1,35 @@
-import Redis from 'ioredis';
+import "server-only";
+import Redis from "ioredis";
 
-const globalForRedis = globalThis as unknown as { redis?: Redis };
+const globalForRedis = globalThis as typeof globalThis & {
+  redis?: Redis;
+};
 
 function createRedisClient(): Redis {
   const url = process.env.REDIS_URL;
-  if (!url) throw new Error('REDIS_URL is required');
-  return new Redis(url, {
+
+  if (!url) {
+    throw new Error("REDIS_URL is required");
+  }
+
+  const client = new Redis(url, {
     maxRetriesPerRequest: 2,
     enableReadyCheck: true,
-    lazyConnect: false,
+    connectTimeout: 5000,
+    retryStrategy(times) {
+      return times <= 3 ? 1000 : null;
+    },
   });
+
+  client.on("error", (error) => {
+    console.error("[Redis] Connection error:", error.message);
+  });
+
+  return client;
 }
 
 export const redis = globalForRedis.redis ?? createRedisClient();
-if (process.env.NODE_ENV !== 'production') globalForRedis.redis = redis;
+
+if (process.env.NODE_ENV !== "production") {
+  globalForRedis.redis = redis;
+}

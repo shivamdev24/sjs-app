@@ -1,0 +1,14 @@
+{
+  "page": "#FFFAF5",
+  "surface": "#FFFFFF",
+  "surfaceAlt": "#FFF8ED",
+  "ink": "#4B0808",
+  "muted": "#5F4C48",
+  "gold": "#C79A4A",
+  "goldSoft": "#F5E7CD",
+  "line": "#7410101A",
+  "primary": "#741010",
+  "primaryHover": "#5B0808",
+  "accent": "#8D1717",
+  "goldDark": "#8A641F"
+}
