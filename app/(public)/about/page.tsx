@@ -1,12 +1,12 @@
-import About from '@/pages/About'
-import React from 'react'
+import About from "@/components/pages/About";
+import React from "react";
 
 const page = () => {
   return (
-   <>
-   <About />
-   </>
-  )
-}
+    <>
+      <About />
+    </>
+  );
+};
 
-export default page
+export default page;
