@@ -534,6 +534,7 @@ export default function KundaliPurchasePage() {
         },
         body: JSON.stringify(checkoutPayload),
       });
+      console.log(orderResponse);
 
       const orderData: CheckoutResponse = await orderResponse.json();
 
