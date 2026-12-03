@@ -100,7 +100,7 @@ export default function Footer() {
               </a>
 
               <a
-                href="https://wa.me/917018842425"
+                href="https://wa.me/917017885425"
                 aria-label="WhatsApp"
                 className="grid h-9 w-9 place-items-center rounded-full border border-[#e1d8ed] bg-white text-[#a80707] transition hover:-translate-y-1 hover:bg-[#a80707] hover:text-white"
               >
@@ -139,7 +139,7 @@ export default function Footer() {
 
             <div className="mt-5 space-y-4 text-xs text-black/70">
               <a
-                href="tel:+917018842425"
+                href="tel:+917017885425"
                 className="flex items-start gap-3 transition hover:text-[#a80707]"
               >
                 <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-white text-[#a80707]">
@@ -150,7 +150,7 @@ export default function Footer() {
                   <span className="block text-[9px] uppercase tracking-wider text-gray-400">
                     Phone
                   </span>
-                  <span className="mt-1 block font-bold">+91 70188 42425</span>
+                  <span className="mt-1 block font-bold">+91 7017885425</span>
                 </span>
               </a>
 

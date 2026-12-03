@@ -1013,10 +1013,6 @@ export default function ServiceBookingWizard({
 
   const minDate = useTodayDate();
 
-  if (form.date < minDate) {
-    return "Please select today or a future date.";
-  }
-
   const priceLabel =
     pricingType === "FIXED" ? "Service price" : "Starting from";
 
@@ -1162,7 +1158,7 @@ export default function ServiceBookingWizard({
             <div className="flex items-center gap-2 text-[#a66b24]">
               <Sparkles className="h-4 w-4" />
               <p className="text-[10px] font-bold uppercase tracking-[0.22em]">
-                Refinix service booking
+                SJS service booking
               </p>
             </div>
             <h2 className="mt-3 font-serif text-3xl font-semibold tracking-tight text-[#5c201d] dark:text-[#f6dfc4] sm:text-4xl">

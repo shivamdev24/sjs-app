@@ -38,7 +38,7 @@ export default function LegalPage({
           <div className="relative z-10 max-w-3xl">
             <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-1.5 text-xs font-medium text-white/80">
               <ShieldCheck className="size-3.5" />
-              Refinix Solutions
+              SJS Solutions
             </div>
 
             <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">
@@ -56,7 +56,7 @@ export default function LegalPage({
         </header>
 
         <div className="mt-8 grid gap-8 lg:grid-cols-[220px_minmax(0,1fr)]">
-          <aside className="h-fit rounded-2xl border border-[#e9e5dc] bg-white p-5 shadow-[0_4px_20px_rgba(37,43,56,0.025)] lg:sticky lg:top-8">
+          <aside className="h-fit rounded-2xl border border-[#e9e5dc] bg-white p-5 shadow-[0_4px_20px_rgba(37,43,56,0.025)] lg:sticky lg:top-20">
             <p className="mb-4 text-xs font-bold uppercase tracking-[0.14em] text-[#9b865c]">
               Legal information
             </p>

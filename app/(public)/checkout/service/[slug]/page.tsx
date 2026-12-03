@@ -178,7 +178,7 @@ export default async function ServiceCheckoutPage({ params }: PageProps) {
 
       <div className="relative mx-auto max-w-7xl">
         <Link
-          href="/services"
+          href="/pooja-katha"
           className="group mb-7 inline-flex items-center gap-2 rounded-full border border-[#e6d9c8] bg-white/80 px-4 py-2.5 text-sm font-semibold text-[#681515] shadow-sm transition hover:border-[#c89222] hover:bg-white dark:border-[#57302b] dark:bg-[#2b1110] dark:text-[#f2b84b] dark:hover:bg-[#351513]"
         >
           <ArrowLeft className="h-4 w-4 transition-transform group-hover:-translate-x-1" />
