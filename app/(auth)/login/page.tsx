@@ -83,7 +83,7 @@ export default function LoginPage() {
 
         {/* Footer */}
         <p className="text-center text-xs text-muted-foreground">
-          © {new Date().getFullYear()} SJS . All rights reserved.
+          © 2026 SJS . All rights reserved.
         </p>
       </div>
     </main>
