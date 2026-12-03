@@ -77,6 +77,7 @@ export function VanishingCarousel({
             src={images[current].src}
             alt={images[current].alt ?? `Slide ${current + 1}`}
             fill
+            quality={90}
             priority={current === 0}
             sizes="(max-width: 768px) 100vw, 400px"
             className={cn("object-cover aspect-square", imageClassName)}

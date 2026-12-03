@@ -298,9 +298,7 @@ import ProductPurchase from "@/components/store/ProductPurchase";
 // Allow this database-driven route to render on request.
 export const instant = false;
 
-const siteUrl = (
-  process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"
-).replace(/\/$/, "");
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL!.replace(/\/$/, "");
 
 type Props = {
   params: Promise<{ slug: string }>;

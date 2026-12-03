@@ -5,7 +5,6 @@ import {
   MessageCircle,
   Phone,
   Sparkles,
-  
 } from "lucide-react";
 import AstrologyDecor from "./ui/AstrologyDecor";
 import { AiFillInstagram } from "react-icons/ai";
@@ -14,11 +13,13 @@ import Link from "next/link";
 import Image from "next/image";
 import { FaSquareFacebook } from "react-icons/fa6";
 const quickLinks = [
-  ["Home", "#home"],
-  ["About Us", "#about"],
-  ["Kundli Consultation", "#kundli"],
-  ["Services", "#services"],
-  ["Articles", "#articles"],
+  ["Home", "/"],
+  ["Our Store", "/our-store"],
+  ["About Us", "/about"],
+  ["Kundli Consultation", "/kundli"],
+  ["Pooja && Katha", "/pooja-katha"],
+  ["Contact", "/contact"],
+  ["Help", "/help"],
 ];
 
 export default function Footer() {
@@ -83,7 +84,7 @@ export default function Footer() {
             {/* Social */}
             <div className="mt-5 flex gap-2">
               <a
-                href="#"
+                href="https://www.instagram.com/gaurav9762o?stkn=bTVjbThiZHphdDNq"
                 aria-label="Instagram"
                 className="grid h-9 w-9 place-items-center rounded-full border border-[#e1d8ed] bg-white text-[#a80707] transition hover:-translate-y-1 hover:bg-[#a80707] hover:text-white"
               >
@@ -91,7 +92,7 @@ export default function Footer() {
               </a>
 
               <a
-                href="#"
+                href="https://www.youtube.com/@user-kp4eb3fw1e"
                 aria-label="YouTube"
                 className="grid h-9 w-9 place-items-center rounded-full border border-[#e1d8ed] bg-white text-[#a80707] transition hover:-translate-y-1 hover:bg-[#a80707] hover:text-white"
               >
@@ -167,8 +168,6 @@ export default function Footer() {
                   </span>
                 </span>
               </div>
-
-             
             </div>
           </div>
 
@@ -187,7 +186,7 @@ export default function Footer() {
 
               <div className="mt-5 grid grid-cols-2 gap-3">
                 <a
-                  href="https://www.instagram.com/YOUR_INSTAGRAM/"
+                  href="https://www.instagram.com/gaurav9762o?stkn=bTVjbThiZHphdDNq"
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Follow us on Instagram"
@@ -202,7 +201,7 @@ export default function Footer() {
                 </a>
 
                 <a
-                  href="https://www.facebook.com/YOUR_FACEBOOK/"
+                  href="https://www.facebook.com/share/1PYDgT9LME/"
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Follow us on Facebook"
@@ -217,7 +216,7 @@ export default function Footer() {
                 </a>
 
                 <a
-                  href="https://www.youtube.com/@YOUR_CHANNEL"
+                  href="https://www.youtube.com/@user-kp4eb3fw1e"
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Subscribe to our YouTube channel"
@@ -261,16 +260,28 @@ export default function Footer() {
           <p>© 2026 Sanskar Jyotish Sagar. All rights reserved.</p>
 
           <div className="flex justify-center gap-5 sm:justify-end">
-            <a href="#" className="transition hover:text-[#a80707]">
-              Privacy Policy
-            </a>
-            <a href="#" className="transition hover:text-[#a80707]">
-              Refund Policy
-            </a>
+            <div className="flex flex-wrap justify-center gap-5 sm:justify-end">
+              <Link
+                href="/privacy-policy"
+                className="transition hover:text-[#a80707]"
+              >
+                Privacy Policy
+              </Link>
 
-            <a href="#" className="transition hover:text-[#a80707]">
-              Terms of Service
-            </a>
+              <Link
+                href="/refund-policy"
+                className="transition hover:text-[#a80707]"
+              >
+                Refund Policy
+              </Link>
+
+              <Link
+                href="/terms-of-service"
+                className="transition hover:text-[#a80707]"
+              >
+                Terms of Service
+              </Link>
+            </div>
           </div>
         </div>
       </div>

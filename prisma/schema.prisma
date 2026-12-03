@@ -840,7 +840,8 @@ model MatrimonialProfile {
   aboutMe            String?
   partnerPreferences Json?
 
-  profileImage String?
+  profileImage         String?
+  profileImagePublicId String?
 
   status MatrimonialProfileStatus @default(DRAFT)
 
@@ -1016,6 +1017,7 @@ model WhatsAppRequest {
   status WRStatus @default(PENDING)
 
   adminNotes String?
+  subject    String? // new
 
   contactedAt DateTime?
   followUpAt  DateTime?
@@ -1070,9 +1072,10 @@ model ContactMessage {
   user   User?   @relation(fields: [userId], references: [id], onDelete: SetNull)
 
   // Contact details
-  name  String
-  email String
-  phone String?
+  name        String
+  email       String? // was: String
+  requestType String? // new
+  phone       String?
 
   // Message details
   subject String?

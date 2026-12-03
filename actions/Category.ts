@@ -70,7 +70,6 @@ export async function createCategoryAction(formData: FormData) {
     slug: formData.get("slug") || undefined,
     description: formData.get("description") || undefined,
     type: formData.get("type"),
-    parentId: formData.get("parentId") || undefined,
     isActive: formData.get("isActive") === "on",
   };
 
@@ -138,7 +137,6 @@ export async function updateCategoryAction(formData: FormData) {
     slug: formData.get("slug") || undefined,
     description: formData.get("description") || undefined,
     type: formData.get("type"),
-    parentId: formData.get("parentId") || null,
     isActive: formData.get("isActive") === "on",
   };
 

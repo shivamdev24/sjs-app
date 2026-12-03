@@ -152,7 +152,7 @@ export class RazorpayGateway implements PaymentGateway {
         key: keyId,
         amount: order.amount,
         currency: order.currency,
-        name: "Refinix Solutions",
+        name: "Sagar Jyotish Sagar",
         orderId: order.id,
         customer: input.customer,
       },

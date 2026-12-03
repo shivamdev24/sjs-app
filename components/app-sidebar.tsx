@@ -22,6 +22,7 @@ import { CommandIcon, CircleHelpIcon } from "lucide-react";
 
 import { sidebarConfig } from "@/lib/sidebar-config";
 import Link from "next/link";
+import Image from "next/image";
 
 interface AppSidebarProps extends React.ComponentProps<typeof Sidebar> {
   user: AuthUser;
@@ -55,10 +56,16 @@ export function AppSidebar({ user, ...props }: AppSidebarProps) {
         <SidebarMenu>
           <SidebarMenuItem>
             <SidebarMenuButton
-              className="data-[slot=sidebar-menu-button]:p-1.5!"
+              className="data-[slot=sidebar-menu-button]:p-1.5! borer"
               render={<Link href="/" />}
             >
-              <CommandIcon className="size-5!" />
+              <Image
+                src="/images/SJS-logo.png"
+                alt="Logo"
+                width={40}
+                height={40}
+                className="size-8! rounded-md"
+              />
 
               <span className="text-base font-semibold">
                 Sansar Jyotish Sagar

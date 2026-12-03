@@ -451,6 +451,32 @@ export async function setProductFeatured(
   });
 }
 
+export async function getProductHome() {
+  const existing3product = await prisma.product.findMany({
+    where: {
+      isActive: true,
+      stock: {
+        gt: 0,
+      },
+    },
+    include: {
+      category: {
+        select: {
+          name: true,
+        },
+      },
+    },
+    orderBy: [{ isFeatured: "desc" }, { createdAt: "desc" }],
+    take: 3,
+  });
+
+  if (existing3product.length === 0) {
+    throw new Error("No available products found.");
+  }
+
+  return existing3product;
+}
+
 // ---------------------------------------------------------------------------
 // DELETE
 // ---------------------------------------------------------------------------

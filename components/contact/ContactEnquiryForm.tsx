@@ -107,8 +107,8 @@ export default function ContactEnquiryForm({
 
       const endpoint =
         action === "enquiry"
-          ? "/api/enquiries/contact"
-          : "/api/enquiries/whatsapp";
+          ? "/api/v1/enquiries/contact"
+          : "/api/v1/enquiries/whatsapp";
 
       const response = await fetch(endpoint, {
         method: "POST",
@@ -117,8 +117,11 @@ export default function ContactEnquiryForm({
         },
         body: JSON.stringify(payload),
       });
+      console.log(`Enquiry submission response for ${action}:`, response);
 
       const result = await response.json();
+
+      console.log("Enquiry submission result:", result);
 
       if (!response.ok || !result.success) {
         throw new Error(result.message || "Unable to submit your request.");

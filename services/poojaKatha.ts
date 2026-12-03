@@ -13,6 +13,7 @@ export type CatalogService = {
   categoryId: string;
   categoryName: string;
   isFeatured: boolean;
+  type: string;
 };
 
 export async function listPoojaKathaServices(): Promise<CatalogService[]> {
@@ -20,7 +21,10 @@ export async function listPoojaKathaServices(): Promise<CatalogService[]> {
   cacheLife("hours");
   cacheTag("services");
 
-  const { items } = await listServices({ isActive: true, pageSize: 100 });
+  const { items } = await listServices({
+    isActive: true,
+    pageSize: 100,
+  });
 
   return items.map((row) => ({
     id: row.id,
@@ -34,5 +38,6 @@ export async function listPoojaKathaServices(): Promise<CatalogService[]> {
     categoryId: row.categoryId,
     categoryName: row.category.name,
     isFeatured: row.isFeatured,
+    type: row.category.type,
   }));
 }

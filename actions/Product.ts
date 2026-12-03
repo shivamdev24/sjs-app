@@ -18,6 +18,8 @@ import {
   DuplicateProductSlugError,
   DuplicateProductSkuError,
   InvalidProductCategoryError,
+  getProductById,
+  getProductHome,
 } from "@/services/Product";
 
 // ---------------------------------------------------------------------------
@@ -387,5 +389,115 @@ export async function deleteProductAction(id: string): Promise<ActionResult> {
     };
   } catch (error) {
     return getErrorResult(error);
+  }
+}
+
+// ---------------------------------------------------------------------------
+// GET PRODUCT FOR DIRECT BUY CHECKOUT
+// ---------------------------------------------------------------------------
+
+export async function getBuyNowProductAction(id: string) {
+  if (!id || typeof id !== "string" || !id.trim()) {
+    return {
+      success: false as const,
+      message: "Invalid product.",
+      product: null,
+    };
+  }
+
+  try {
+    const product = await getProductById(id.trim());
+
+    if (!product.isActive) {
+      return {
+        success: false as const,
+        message: "This product is currently unavailable.",
+        product: null,
+      };
+    }
+
+    if (product.stock < 1) {
+      return {
+        success: false as const,
+        message: "This product is out of stock.",
+        product: null,
+      };
+    }
+
+    return {
+      success: true as const,
+      message: "Product loaded successfully.",
+      product: {
+        id: product.id,
+        name: product.name,
+        image: product.image,
+        price: Number(product.price),
+        compareAtPrice:
+          product.compareAtPrice === null
+            ? null
+            : Number(product.compareAtPrice),
+        stock: product.stock,
+        slug: product.slug,
+      },
+    };
+  } catch (error) {
+    if (error instanceof ProductNotFoundError) {
+      return {
+        success: false as const,
+        message: "Product not found.",
+        product: null,
+      };
+    }
+
+    console.error("Buy now product fetch error:", error);
+
+    return {
+      success: false as const,
+      message: "Unable to load this product.",
+      product: null,
+    };
+  }
+}
+
+export async function getNowProduct() {
+  try {
+    const products = await getProductHome();
+
+    if (products.length === 0) {
+      return {
+        success: false as const,
+        message: "No available products found.",
+        products: [],
+      };
+    }
+
+    return {
+      success: true as const,
+      message: "Products loaded successfully.",
+      products: products.map((product) => ({
+        id: product.id,
+        name: product.name,
+        image: product.image,
+        price: Number(product.price),
+        compareAtPrice:
+          product.compareAtPrice === null
+            ? null
+            : Number(product.compareAtPrice),
+        stock: product.stock,
+        slug: product.slug,
+        isFeatured: product.isFeatured,
+        category: product.category.name,
+        sku: product.sku,
+        shortDescription: product.description ?? "",
+      })),
+    };
+  } catch (error) {
+    console.error("Homepage products fetch error:", error);
+
+    return {
+      success: false as const,
+      message: "Unable to load products.",
+      products: [],
+    };
   }
 }

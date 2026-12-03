@@ -1,19 +1,3 @@
-// import LeadForm from "@/components/contact/lead-form";
-
-// export default function ContactPage() {
-//   return (
-//     <main className="container mx-auto px-4 py-12">
-//       <h1 className="mb-3 text-3xl font-bold">Contact Refinix Solutions</h1>
-
-//       <p className="mb-8 text-muted-foreground">
-//         Submit your enquiry and continue the conversation on WhatsApp.
-//       </p>
-
-//       <LeadForm />
-//     </main>
-//   );
-// }
-
 "use client";
 
 import React, { useState } from "react";
@@ -27,26 +11,15 @@ import {
   Clock,
   Globe,
   ArrowUpRight,
-  CheckCircle2,
   CalendarDays,
   ShieldCheck,
   Headphones,
   ChevronRight,
 } from "lucide-react";
 
-import LeadForm from "@/components/contact/lead-form";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { Textarea } from "@/components/ui/textarea";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
+
 import { FaInstagram, FaYoutube } from "react-icons/fa";
 import { FaSquareFacebook } from "react-icons/fa6";
 import ContactEnquiryForm from "@/components/contact/ContactEnquiryForm";
@@ -365,7 +338,7 @@ export default function ContactPage() {
                     <p className="mt-2 text-sm leading-6 text-[#756861]">
                       Sanskar Jyotish Sagar
                       <br />
-                      Vedic Peeth, Mathura
+                      Deoband
                       <br />
                       Uttar Pradesh, India
                     </p>
@@ -657,7 +630,7 @@ export default function ContactPage() {
             {/* Social links */}
             <div className="grid grid-cols-2 gap-3 sm:gap-4 md:w-[280px]">
               <a
-                href="https://www.instagram.com/YOUR_INSTAGRAM/"
+                href="https://www.instagram.com/gaurav9762o?stkn=bTVjbThiZHphdDNq"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Visit Instagram"
@@ -672,7 +645,7 @@ export default function ContactPage() {
               </a>
 
               <a
-                href="https://www.facebook.com/YOUR_FACEBOOK/"
+                href="https://www.facebook.com/share/1PYDgT9LME/"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Visit Facebook"
@@ -687,7 +660,7 @@ export default function ContactPage() {
               </a>
 
               <a
-                href="https://www.youtube.com/@YOUR_CHANNEL"
+                href="https://www.youtube.com/@user-kp4eb3fw1e"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Visit YouTube"
@@ -733,17 +706,17 @@ export default function ContactPage() {
             </div>
 
             <h2 className="font-serif text-3xl text-[#600d0d] sm:text-4xl">
-              Find Us in Mathura
+              Find Us in Deoband
             </h2>
 
             <p className="mt-3 max-w-xl text-sm leading-7 text-[#786c65] sm:text-base">
               Looking to visit us in person? View our location and plan your
-              journey to Mathura, Uttar Pradesh.
+              journey to Deoband, Uttar Pradesh.
             </p>
           </div>
 
           <a
-            href="https://www.google.com/maps/search/?api=1&query=Vedic+Peeth+Sanskar+Jyotish+Sagar+Mathura"
+            href="https://www.google.com/maps/search/?api=1&query=Vedic+Peeth+Sanskar+Jyotish+Sagar+Deoband"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex w-fit shrink-0 items-center justify-center gap-2 rounded-full border border-[#dfc8ac] bg-white px-5 py-3 text-sm font-semibold text-[#600d0d] transition-colors hover:border-[#600d0d] hover:bg-[#fff8ee]"
@@ -779,7 +752,7 @@ export default function ContactPage() {
                   Sanskar Jyotish Sagar
                 </p>
                 <p className="mt-1 text-sm text-[#84776f]">
-                  Vedic Peeth, Mathura, Uttar Pradesh, India
+                  Deoband, Uttar Pradesh, India
                 </p>
               </div>
             </div>
@@ -795,8 +768,6 @@ export default function ContactPage() {
           </div>
         </Card>
       </section>
-
-      <LeadForm />
 
       {/* BOTTOM CTA */}
       <section className="mx-auto mt-16 max-w-7xl px-5 sm:mt-20 sm:px-8 lg:px-12">

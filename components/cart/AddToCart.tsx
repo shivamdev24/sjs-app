@@ -52,7 +52,7 @@ export default function AddToCartButton({
       onClick={handleAddToCart}
       disabled={product.stock <= 0}
       className={`
-    group inline-flex w-full min-h-12 items-center justify-center gap-2
+    group inline-flex  min-h-12 items-center justify-center gap-2
     rounded-xl bg-[#741010] px-4 py-3
     text-base font-semibold text-white
     shadow-sm shadow-[#741010]/15
@@ -70,11 +70,9 @@ export default function AddToCartButton({
       ) : added ? (
         <>
           <Check className="h-5 w-5 shrink-0" strokeWidth={2.5} />
-          <span>Added to Cart</span>
         </>
       ) : (
         <>
-          <span>{label}</span>
           <ShoppingBag
             className="h-5 w-5 shrink-0 transition-transform duration-200 group-hover:-translate-y-0.5"
             strokeWidth={2}

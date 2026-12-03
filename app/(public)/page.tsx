@@ -7,7 +7,6 @@ import WhyUs from "@/components/WhyUs";
 import PromoBanner from "@/components/PromoBanner";
 import ContactForm from "@/components/ContactForm";
 import TrustBar from "@/components/TrustBar";
-import ProductSection from "@/components/Product";
 import { Stats } from "@/components/Stats";
 import { Suspense } from "react";
 
@@ -35,7 +34,6 @@ export default function Home() {
         <FeaturedServices />
       </Suspense>
       <WhyUs />
-      <ProductSection />
       <PromoBanner />
       <ContactForm />
       <TrustBar />

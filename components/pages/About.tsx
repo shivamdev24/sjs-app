@@ -18,76 +18,96 @@ import {
   Flower2,
   Users,
   ScrollText,
+  BriefcaseBusiness,
+  Gem,
+  GraduationCap,
+  HandHeart,
+  Home,
+  MoonStar,
+  UsersRound,
+  WalletCards,
+  Heart,
+  ArrowUpRight,
 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import Image from "next/image";
+import Services from "../Services";
+import { Reveal } from "../reveal";
 
-const services = [
+const items = [
   {
-    number: "01",
-    eyebrow: "VEDIC ASTROLOGY",
-    title: "Janam Kundali",
-    description:
-      "Explore your birth chart with planetary placements, houses, and traditional Vedic astrological interpretations.",
-    details: ["Birth chart analysis", "Planetary positions", "Digital report"],
-    image:
-      "https://images.unsplash.com/photo-1532968961962-810cb89ba82b?auto=format&fit=crop&w=900&q=85",
-    icon: Compass,
-    tag: "Birth Chart",
-    href: "/kundali",
+    title: "Marriage Astrology",
+    desc: "Explore marriage prospects, compatibility, relationship patterns, and auspicious timings.",
+    icon: Heart,
+    tag: "Relationships",
   },
   {
-    number: "02",
-    eyebrow: "MARRIAGE GUIDANCE",
-    title: "Kundali Matching",
-    description:
-      "Review traditional Guna Milan, compatibility factors, and important considerations for marriage discussions.",
-    details: [
-      "Ashta-Koota matching",
-      "36 Guna assessment",
-      "Compatibility insights",
-    ],
-    image:
-      "https://images.unsplash.com/photo-1583353495817-2856cbf932c0?auto=format&fit=crop&w=900&q=85",
+    title: "Career & Job",
+    desc: "Seek traditional astrological guidance for career choices, job changes, and professional growth.",
+    icon: BriefcaseBusiness,
+    tag: "Career",
+  },
+  {
+    title: "Business Astrology",
+    desc: "Explore business opportunities, partnerships, and important professional decisions.",
+    icon: WalletCards,
+    tag: "Business",
+  },
+  {
+    title: "Child & Family",
+    desc: "Receive personalized guidance for family matters, relationships, and important life transitions.",
     icon: HeartHandshake,
-    tag: "Vivah Sanskar",
-    href: "/kundali-matching",
+    tag: "Family",
   },
   {
-    number: "03",
-    eyebrow: "SACRED CEREMONIES",
-    title: "Pooja & Katha",
-    description:
-      "Arrange traditional poojas, havans, and devotional kathas for festivals, family milestones, and special occasions.",
-    details: [
-      "Experienced Pandits",
-      "Online or in-person options",
-      "Samagri arrangements",
-    ],
-    image:
-      "https://images.unsplash.com/photo-1604928135898-755712e5eb98?auto=format&fit=crop&w=900&q=85",
-    icon: Flower2,
-    tag: "Sacred Rituals",
-    href: "/pooja-katha",
+    title: "Education Astrology",
+    desc: "Explore educational paths, study goals, and career direction through traditional astrology.",
+    icon: GraduationCap,
+    tag: "Education",
   },
   {
-    number: "04",
-    eyebrow: "PERSONAL GUIDANCE",
-    title: "Astrology Consultation",
-    description:
-      "Discuss personal questions around career, relationships, life decisions, and traditional astrological perspectives.",
-    details: [
-      "Personal consultation",
-      "Career and life guidance",
-      "Private discussion",
-    ],
-    image:
-      "https://images.unsplash.com/photo-1579208030886-b937da0925dc?auto=format&fit=crop&w=900&q=85",
-    icon: MessageCircle,
-    tag: "Acharya Guidance",
-    href: "/consultation",
+    title: "House & Griha Pravesh",
+    desc: "Get guidance on housewarming ceremonies, auspicious dates, and traditional Vastu principles.",
+    icon: Home,
+    tag: "Home & Vastu",
+  },
+  {
+    title: "Health Astrology",
+    desc: "Understand traditional astrological perspectives on wellbeing. This is not a substitute for medical care.",
+    icon: Sun,
+    tag: "Wellbeing",
+  },
+  {
+    title: "Puja & Rituals",
+    desc: "Discover traditional pujas, mantra recitations, and Vedic rituals suited to your requirements.",
+    icon: HandHeart,
+    tag: "Spirituality",
+  },
+  {
+    title: "Gemstone Consultation",
+    desc: "Explore traditional gemstone recommendations, selection, and customary wearing practices.",
+    icon: Gem,
+    tag: "Gemstones",
+  },
+  {
+    title: "Muhurat Consultation",
+    desc: "Find traditionally auspicious timings for ceremonies, new beginnings, and important occasions.",
+    icon: MoonStar,
+    tag: "Auspicious Timing",
+  },
+  {
+    title: "Vastu Consultation",
+    desc: "Explore traditional Vastu principles for residential, workplace, and business environments.",
+    icon: Sparkles,
+    tag: "Vastu",
+  },
+  {
+    title: "Personal Consultation",
+    desc: "Discuss your questions and circumstances in a one-to-one astrology consultation.",
+    icon: UsersRound,
+    tag: "Personal Guidance",
   },
 ];
 
@@ -281,8 +301,10 @@ export default function AboutUsPage() {
 
             <div className="relative rounded-[32px] border border-white bg-white p-2.5 shadow-2xl shadow-red-950/10 sm:rounded-[40px] sm:p-3">
               <div className="relative aspect-[4/4.6] overflow-hidden rounded-[25px] sm:rounded-[30px]">
-                <img
-                  src="https://images.unsplash.com/photo-1590050752117-238cb0fb12b1?auto=format&fit=crop&w=1200&q=85"
+                <Image
+                  width={1200}
+                  height={1200}
+                  src="https://images.unsplash.com/photo-1548054238-3ad2739292c1?q=80&w=1471&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
                   alt="Traditional Hindu worship and sacred offerings"
                   className="h-full w-full object-cover transition-transform duration-700 hover:scale-105"
                 />
@@ -340,8 +362,10 @@ export default function AboutUsPage() {
             <div className="absolute -left-4 -top-4 h-32 w-32 rounded-tl-[40px] border-l-2 border-t-2 border-orange-300/80 sm:-left-6 sm:-top-6" />
 
             <div className="relative overflow-hidden rounded-[28px] border-[7px] border-white shadow-xl sm:rounded-[36px] sm:border-[10px]">
-              <img
-                src="https://images.unsplash.com/photo-1602410381014-41dffec76da8?auto=format&fit=crop&w=1100&q=85"
+              <Image
+                width={1200}
+                height={1200}
+                src="https://images.unsplash.com/photo-1582510003544-4d00b7f74220?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
                 alt="Sacred Indian spiritual traditions"
                 className="aspect-[4/4.3] w-full object-cover transition-transform duration-700 hover:scale-105"
               />
@@ -470,14 +494,14 @@ export default function AboutUsPage() {
         <div className="pointer-events-none absolute -left-36 bottom-0 h-80 w-80 rounded-full bg-red-200/20 blur-[100px]" />
 
         <div className="relative mx-auto max-w-7xl">
-          <SectionHeading
+          {/* <SectionHeading
             eyebrow="Our Services"
             title="Explore Your Spiritual Journey"
             description="Discover services designed around traditional Vedic astrology, marriage-related guidance, sacred ceremonies, and personal consultations."
-          />
+          /> */}
 
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {services.map((service) => (
+            {/* {services.map((service) => (
               <Card
                 key={service.number}
                 className="group flex h-full flex-col overflow-hidden rounded-[26px]  bg-white  transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl hover:shadow-red-950/10"
@@ -548,7 +572,57 @@ export default function AboutUsPage() {
                   </div>
                 </CardContent>
               </Card>
-            ))}
+            ))} */}
+          </div>
+          <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 lg:mt-12 lg:grid-cols-3 xl:grid-cols-4">
+            {items.map((item, index) => {
+              const Icon = item.icon;
+
+              return (
+                <Reveal
+                  key={item.title}
+                  direction="up"
+                  delay={(index % 4) * 0.06}
+                >
+                  <a
+                    href="#contact"
+                    aria-label={`Learn more about ${item.title}`}
+                    className="inline-flex min-h-11 group items-center gap-2 text-sm font-semibold text-[#741010] transition-colors hover:text-[#8A641F] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C79A4A] focus-visible:ring-offset-4"
+                  >
+                    <article className=" relative flex h-full min-h-[250px] flex-col overflow-hidden rounded-3xl border border-[#741010]/10 bg-white/90 p-5 shadow-[0_4px_20px_rgba(74,17,17,0.035)] transition-all duration-300 hover:-translate-y-1 hover:border-[#C79A4A]/60 hover:bg-white hover:shadow-[0_16px_36px_rgba(74,17,17,0.09)] sm:p-6">
+                      {/* Top row */}
+                      <div className="flex items-start justify-between gap-3">
+                        <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-[#C79A4A]/25 bg-gradient-to-br from-[#FFF8ED] to-[#F9EBDD] text-[#741010] transition-all duration-300 group-hover:border-[#741010]/10  group-hover:text-accent">
+                          <Icon size={26} strokeWidth={1.7} />
+                        </div>
+
+                        <span className="pt-1 text-xs font-semibold tracking-[0.16em] text-[#741010]/25 transition-colors group-hover:text-[#8A641F]">
+                          {String(index + 1).padStart(2, "0")}
+                        </span>
+                      </div>
+
+                      {/* Category */}
+                      <div className="mt-5">
+                        <span className="inline-flex rounded-full bg-[#FFF8ED] px-2.5 py-1 text-[10px] font-semibold tracking-wide text-[#8A641F]">
+                          {item.tag}
+                        </span>
+
+                        <h3 className="mt-3 text-lg font-bold leading-snug text-[#4B0808] transition-colors group-hover:text-[#741010]">
+                          {item.title}
+                        </h3>
+
+                        <p className="mt-2 text-sm leading-6 text-[#6B5A55]">
+                          {item.desc}
+                        </p>
+                      </div>
+
+                      {/* Bottom accent */}
+                      <div className="absolute inset-x-0 bottom-0 h-[3px] origin-left scale-x-0 bg-gradient-to-r from-[#741010] via-[#A47732] to-[#C79A4A] transition-transform duration-300 group-hover:scale-x-100" />
+                    </article>
+                  </a>
+                </Reveal>
+              );
+            })}
           </div>
 
           <div className="mt-10 text-center">
@@ -698,26 +772,13 @@ export default function AboutUsPage() {
           </div>
 
           <div className="relative z-10 flex w-full shrink-0 flex-col gap-3 sm:w-auto sm:flex-row lg:flex-col xl:flex-row">
-            <Button className="h-13 rounded-full bg-[#600d0d] px-6 py-6 text-white shadow-lg shadow-red-950/10 hover:bg-[#4a0a0a]">
+            <Button className="h-13 rounded-2xl bg-[#600d0d] px-6 py-6 text-white shadow-lg shadow-red-950/10 hover:bg-[#4a0a0a]">
               <Link
                 href="/kundali"
                 className="flex items-center justify-center"
               >
-                Generate Kundali
+                Contact Us
                 <ArrowRight className="ml-2 h-4 w-4" />
-              </Link>
-            </Button>
-
-            <Button
-              variant="outline"
-              className="h-13 rounded-full border-orange-200 bg-white px-6 py-6 text-[#600d0d] hover:bg-orange-50"
-            >
-              <Link
-                href="/pooja-katha"
-                className="flex items-center justify-center"
-              >
-                <Flower2 className="mr-2 h-4 w-4" />
-                Book a Ceremony
               </Link>
             </Button>
           </div>

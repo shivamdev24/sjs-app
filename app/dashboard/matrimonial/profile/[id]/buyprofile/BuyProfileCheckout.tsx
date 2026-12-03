@@ -5,35 +5,6 @@
 // import { useRouter } from "next/navigation";
 // import { Loader2, LockKeyhole } from "lucide-react";
 
-// interface Window {
-//   Razorpay?: new (options: {
-//     key: string;
-//     amount: number;
-//     currency: string;
-//     name: string;
-//     description: string;
-//     order_id: string;
-//     prefill: {
-//       name?: string;
-//       email?: string;
-//       contact?: string;
-//     };
-//     handler: (response: {
-//       razorpay_payment_id: string;
-//       razorpay_order_id: string;
-//       razorpay_signature: string;
-//     }) => void;
-//     modal?: {
-//       ondismiss?: () => void;
-//     };
-//     theme?: {
-//       color: string;
-//     };
-//   }) => {
-//     open: () => void;
-//   };
-// }
-
 // interface Props {
 //   profileId: string;
 //   profileName: string;
@@ -50,25 +21,24 @@
 //   const router = useRouter();
 
 //   const [loading, setLoading] = useState(false);
+//   const [sdkReady, setSdkReady] = useState(false);
 //   const [error, setError] = useState("");
 
 //   async function handlePayment() {
-//     if (loading) return;
+//     if (loading || !sdkReady) return;
 
 //     try {
 //       setLoading(true);
 //       setError("");
 
-//       const response = await fetch(
-//         "/api/v1/matrimonial/profile-purchases/create",
-//         {
-//           method: "POST",
-//           headers: {
-//             "Content-Type": "application/json",
-//           },
-//           body: JSON.stringify({ profileId }),
+//       // Create payment and Razorpay order.
+//       const response = await fetch("/api/v1/matrimonial/profile/create", {
+//         method: "POST",
+//         headers: {
+//           "Content-Type": "application/json",
 //         },
-//       );
+//         body: JSON.stringify({ profileId }),
+//       });
 
 //       const result = await response.json();
 
@@ -76,7 +46,11 @@
 //         throw new Error(result.message || "Unable to initialize payment.");
 //       }
 
-//       if (!result.gatewayOrderId || !result.clientData?.key) {
+//       if (
+//         !result.purchaseId ||
+//         !result.gatewayOrderId ||
+//         !result.clientData?.key
+//       ) {
 //         throw new Error("Payment configuration is missing.");
 //       }
 
@@ -95,7 +69,7 @@
 //         prefill: {
 //           name: result.clientData.customer?.name || "",
 //           email: result.clientData.customer?.email || "",
-//           contact: result.clientData.customer?.contact || "",
+//           contact: result.clientData.customer?.phone || "",
 //         },
 
 //         handler: async (paymentResponse) => {
@@ -103,8 +77,9 @@
 //             setLoading(true);
 //             setError("");
 
+//             // Verify payment on the server.
 //             const verifyResponse = await fetch(
-//               "/api/v1/matrimonial/profile-purchases/verify",
+//               "/api/v1/matrimonial/profile/verify",
 //               {
 //                 method: "POST",
 //                 headers: {
@@ -151,7 +126,6 @@
 //         },
 //       });
 
-//       setLoading(false);
 //       razorpay.open();
 //     } catch (paymentError) {
 //       setError(
@@ -168,18 +142,22 @@
 //       <Script
 //         src="https://checkout.razorpay.com/v1/checkout.js"
 //         strategy="afterInteractive"
+//         onLoad={() => setSdkReady(true)}
+//         onError={() => {
+//           setError("Unable to load Razorpay. Please refresh and try again.");
+//         }}
 //       />
 
 //       <button
 //         type="button"
 //         onClick={handlePayment}
-//         disabled={loading}
+//         disabled={loading || !sdkReady}
 //         className="flex w-full items-center justify-center gap-2 rounded-xl bg-primary px-5 py-3.5 font-semibold text-primary-foreground transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
 //       >
-//         {loading ? (
+//         {loading || !sdkReady ? (
 //           <>
 //             <Loader2 className="h-5 w-5 animate-spin" />
-//             Processing...
+//             {loading ? "Processing..." : "Loading payment..."}
 //           </>
 //         ) : (
 //           <>
@@ -203,7 +181,7 @@
 import { useState } from "react";
 import Script from "next/script";
 import { useRouter } from "next/navigation";
-import { Loader2, LockKeyhole } from "lucide-react";
+import { Loader2, LockKeyhole, ShieldCheck, AlertCircle } from "lucide-react";
 
 interface Props {
   profileId: string;
@@ -322,7 +300,7 @@ export default function BuyProfileCheckout({
         },
 
         theme: {
-          color: "#391711",
+          color: "#252b38",
         },
       });
 
@@ -352,26 +330,37 @@ export default function BuyProfileCheckout({
         type="button"
         onClick={handlePayment}
         disabled={loading || !sdkReady}
-        className="flex w-full items-center justify-center gap-2 rounded-xl bg-primary px-5 py-3.5 font-semibold text-primary-foreground transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
+        className="group flex min-h-14 w-full items-center justify-center gap-2 rounded-xl bg-[#252b38] px-5 py-4 text-sm font-bold text-white shadow-lg shadow-[#252b38]/10 transition hover:bg-[#343c4c] hover:shadow-xl disabled:cursor-not-allowed disabled:opacity-60"
       >
         {loading || !sdkReady ? (
           <>
             <Loader2 className="h-5 w-5 animate-spin" />
-            {loading ? "Processing..." : "Loading payment..."}
+            {loading ? "Processing payment..." : "Loading payment..."}
           </>
         ) : (
           <>
-            <LockKeyhole className="h-4 w-4" />
-            Pay {currency} {amount} & Unlock Profile
+            <LockKeyhole className="h-4 w-4 text-[#d5bc89]" />
+            Pay {currency} {amount}
+            <span className="text-[#d5bc89]">·</span>
+            Unlock profile
           </>
         )}
       </button>
 
       {error && (
-        <div className="rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-700">
-          {error}
+        <div
+          role="alert"
+          className="flex items-start gap-2 rounded-xl border border-red-200 bg-red-50 p-3 text-sm text-red-700"
+        >
+          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
+          <span className="leading-5">{error}</span>
         </div>
       )}
+
+      <div className="flex items-center justify-center gap-2 text-[11px] text-[#92939a]">
+        <ShieldCheck className="h-3.5 w-3.5 text-[#9b865c]" />
+        Your payment details are securely processed.
+      </div>
     </div>
   );
 }

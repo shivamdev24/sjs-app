@@ -28,8 +28,8 @@ type Props = {
   };
 };
 
-const CART_KEY = "refinix-cart";
-const WISHLIST_KEY = "refinix-wishlist";
+const CART_KEY = "sjs-cart";
+const WISHLIST_KEY = "sjs-wishlist";
 
 export default function ProductPurchase({ product }: Props) {
   const router = useRouter();

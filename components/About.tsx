@@ -1,4 +1,4 @@
-"use client"
+"use client";
 
 import Image from "next/image";
 import { CheckCircle2, Heart, ShieldCheck, Sparkles, Star } from "lucide-react";
@@ -29,6 +29,7 @@ const stats = [
   },
 ];
 import { AnimatePresence, motion } from "framer-motion";
+import Link from "next/link";
 export default function About() {
   return (
     <section
@@ -414,7 +415,7 @@ export default function About() {
                       rounded-2xl
                       border
                       border-[#f5d6d6]
-                      bg-[#f2e9d6]
+                      bg-white
                       p-4
                       shadow-[0_8px_25px_rgba(70,25,10,.04)]
                       backdrop-blur-sm
@@ -477,8 +478,8 @@ export default function About() {
               {/* CTAs */}
               <Reveal direction="up" delay={0.5}>
                 <div className="mt-8 flex flex-wrap gap-3">
-                  <a
-                    href="#contact"
+                  <Link
+                    href="/contact"
                     className="
                   inline-flex
                   items-center
@@ -497,7 +498,7 @@ export default function About() {
                 "
                   >
                     Book a Personal Consultation
-                  </a>
+                  </Link>
 
                   <a
                     href="#services"

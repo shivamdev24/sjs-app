@@ -1640,7 +1640,14 @@ export default function PoojaKathaPage({
 
 async function ServiceGrid({ searchParams }: { searchParams: SearchParams }) {
   const { category } = await searchParams;
-  const services = await listPoojaKathaServices();
+  const allServices = await listPoojaKathaServices();
+
+  const excludedSlugs = ["KUNDALI_EMAIL", "KUNDALI_PHYSICAL", "KUNDALI_BOTH"];
+
+  // Exclude Kundali products using their slugs
+  const services = allServices.filter(
+    (service) => !excludedSlugs.includes(service.slug),
+  );
 
   const categories = Array.from(
     new Map(
@@ -1649,6 +1656,7 @@ async function ServiceGrid({ searchParams }: { searchParams: SearchParams }) {
   ).map(([id, name]) => ({ id, name }));
 
   const selected = categories.some((c) => c.id === category) ? category : null;
+
   const visible = selected
     ? services.filter((s) => s.categoryId === selected)
     : services;
@@ -1659,6 +1667,7 @@ async function ServiceGrid({ searchParams }: { searchParams: SearchParams }) {
         <Link href="/pooja-katha#services" className={tabClass(!selected)}>
           All
         </Link>
+
         {categories.map((c) => (
           <Link
             key={c.id}

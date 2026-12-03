@@ -1,113 +1,56 @@
-"use client"
-
+"use client";
 
 import Image from "next/image";
-import { ArrowRight, Check, MessageCircle, Moon, Play, ShieldCheck, Sparkles, Star } from "lucide-react";
+import {
+  ArrowRight,
+  Check,
+  MessageCircle,
+  Moon,
+  Play,
+  ShieldCheck,
+  Sparkles,
+  Star,
+} from "lucide-react";
 import { Reveal } from "./reveal";
 import { VanishingCarousel } from "./ui/vanishing-carousel";
 
-import { Button } from "./ui/button";
 import GoldButton, { OutlineButton } from "./PageComponent/Button";
-import { AnimatePresence, motion } from "framer-motion";
-function AstrologyWatermark() {
-  return (
-    <svg
-      className="
-        pointer-events-none
-        absolute
-        -left-[50vw]
-        inset-y-0
-        h-full
-        w-full
-        text-[#f5c65f]
-        opacity-[0.08]
-        animate-spin
-        [animation-duration:120s]
-      "
-      viewBox="0 0 900 620"
-      fill="none"
-      aria-hidden="true"
-    >
-      <circle cx="450" cy="300" r="245" stroke="currentColor" strokeWidth="2" />
-
-      <circle
-        cx="450"
-        cy="300"
-        r="190"
-        stroke="currentColor"
-        strokeWidth="1.5"
-      />
-
-      <circle
-        cx="450"
-        cy="300"
-        r="115"
-        stroke="currentColor"
-        strokeWidth="1.5"
-      />
-
-      {Array.from({ length: 12 }).map((_, i) => {
-        const a = (i * 30 * Math.PI) / 180;
-
-        const x = 450 + Math.cos(a) * 245;
-        const y = 300 + Math.sin(a) * 245;
-
-        const x2 = 450 - Math.cos(a) * 245;
-        const y2 = 300 - Math.sin(a) * 245;
-
-        return (
-          <line
-            key={i}
-            x1={x}
-            y1={y}
-            x2={x2}
-            y2={y2}
-            stroke="currentColor"
-            strokeWidth="1"
-          />
-        );
-      })}
-
-      <path
-        d="M450 55 525 300 450 545 375 300Z"
-        stroke="currentColor"
-        strokeWidth="2"
-      />
-
-      <path
-        d="M205 300 450 225 695 300 450 375Z"
-        stroke="currentColor"
-        strokeWidth="2"
-      />
-    </svg>
-  );
-}
-
+import { motion } from "framer-motion";
 
 const images = [
   {
-    src: "/images/h1.jpg",
-    alt: "BMW front view",
-  },
-  {
-    src: "/images/h2.jpg",
-    alt: "BMW side view",
-  },
-  {
-    src: "/images/h3.jpg",
-    alt: "BMW interior",
-  },
-  {
     src: "/images/guru.png",
-    alt: "BMW interior",
+    alt: "Guru portrait",
   },
   {
     src: "/images/owner.png",
-    alt: "BMW interior",
+    alt: "Owner portrait",
+  },
+  {
+    src: "https://images.unsplash.com/photo-1548054238-3ad2739292c1?q=80&w=1471&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+    alt: "Gallery image 1",
+  },
+  {
+    src: "https://images.unsplash.com/photo-1665888111461-6c98379622ab?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+    alt: "Gallery image 2",
+  },
+  {
+    src: "https://images.unsplash.com/photo-1634015158905-de840be0c62c?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+    alt: "Gallery image 3",
+  },
+  {
+    src: "https://images.unsplash.com/photo-1630764883473-e8c2056f0589?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+    alt: "Gallery image 4",
+  },
+  {
+    src: "https://images.unsplash.com/photo-1627419375575-6cb2faa849b3?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+    alt: "Gallery image 5",
+  },
+  {
+    src: "https://images.unsplash.com/photo-1605764803170-c20b43be4d00?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+    alt: "Gallery image 6",
   },
 ];
-
-
 
 export default function Hero() {
   return (
@@ -116,7 +59,6 @@ export default function Hero() {
         id="home"
         className="relative isolate overflow-hidden border-b border-[#e8e2d6] bg-[#f7f5ef]"
       >
-      
         <div className="pointer-events-none absolute -left-28 top-20 h-72 w-72 rounded-full bg-[#ead9a4]/35 blur-3xl" />
         <video
           autoPlay
@@ -139,13 +81,13 @@ export default function Hero() {
               </span>
             </Reveal>
             <Reveal delay={0.08}>
-              <h1 className="mt-6 max-w-2xl font-display text-4xl leading-[1.08] tracking-tight text-[#e7e6e6] sm:text-5xl lg:text-6xl">
+              <h1 className="mt-6 max-w-2xl font-display text-4xl leading-[1.08] tracking-tight text-[#ffffff] sm:text-5xl lg:text-7xl">
                 Find clarity in your{" "}
                 <span className="italic text-[#f9b005]">celestial story.</span>
               </h1>
             </Reveal>
             <Reveal delay={0.16}>
-              <p className="mt-6 max-w-xl text-sm leading-7 text-[#c0bfbd] sm:text-base">
+              <p className="mt-6 max-w-xl text-base leading-7 text-white sm:text-base">
                 Thoughtful Vedic astrology, personalized birth-chart readings,
                 and time-honored wisdom to help you explore life’s questions
                 with greater perspective.
@@ -162,14 +104,11 @@ export default function Hero() {
                 >
                   Explore your chart <ArrowRight size={16} />
                 </GoldButton>
-                <OutlineButton href="#services">
-                  <Play size={14} /> Explore services
-                </OutlineButton>
               </div>
             </Reveal>
-            <Reveal delay={0.3}>
+            {/* <Reveal delay={0.3}>
               <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-[#e5dece] pt-6 text-xs text-[#777264]">
-                <span className="flex items-center gap-2">
+                <span className="flex items-center gap-2 text-white">
                   <span className="flex -space-x-2">
                     {["A", "S", "M"].map((x) => (
                       <span
@@ -182,12 +121,12 @@ export default function Hero() {
                   </span>{" "}
                   Trusted by curious seekers
                 </span>
-                <span className="flex items-center gap-1.5 text-[#a17b25]">
+                <span className="flex items-center gap-1.5 text-[#f1b62a]">
                   <Star size={13} fill="currentColor" /> 4.9/5{" "}
-                  <span className="text-[#777264]">client satisfaction</span>
+                  <span className="text-white">client satisfaction</span>
                 </span>
               </div>
-            </Reveal>
+            </Reveal> */}
           </div>
           <Reveal delay={0.16} className="relative">
             <div className="relative mx-auto max-w-[540px]">
@@ -202,7 +141,11 @@ export default function Hero() {
                 className="object-cover"
               /> */}
 
-                <VanishingCarousel images={images} interval={3500} className="" />
+                <VanishingCarousel
+                  images={images}
+                  interval={3500}
+                  className=""
+                />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#1c1a15]/75 via-transparent to-[#1c1a15]/5" />
                 {/* <div className="absolute bottom-0 left-0 right-0 p-6 text-white sm:p-8">
                   <p className="text-[10px] uppercase tracking-[.2em] text-[#f0d477]">
@@ -245,18 +188,19 @@ export default function Hero() {
                 }}
                 className="absolute -right-2 -bottom-6 rounded-xl p-3 shadow-xl   sm:p-4"
               >
-
-              <div className=" flex items-center gap-3 rounded-xl border border-[#e8e2d6] bg-[#fffdf8] p-3 shadow-xl sm:right-8 sm:p-4">
-                <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#f2e5b9] text-[#98721e]">
-                  <ShieldCheck size={20} />
+                <div className=" flex items-center gap-3 rounded-xl border border-[#e8e2d6] bg-[#fffdf8] p-3 shadow-xl sm:right-8 sm:p-4">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#f2e5b9] text-[#98721e]">
+                    <ShieldCheck size={20} />
+                  </div>
+                  <div>
+                    <p className="text-xs font-semibold">
+                      Personalized guidance
+                    </p>
+                    <p className="mt-1 text-[10px] text-[#777264]">
+                      Rooted in tradition, made for you
+                    </p>
+                  </div>
                 </div>
-                <div>
-                  <p className="text-xs font-semibold">Personalized guidance</p>
-                  <p className="mt-1 text-[10px] text-[#777264]">
-                    Rooted in tradition, made for you
-                  </p>
-                </div>
-              </div>
               </motion.div>
             </div>
           </Reveal>
@@ -265,8 +209,6 @@ export default function Hero() {
     </>
   );
 }
-
-
 
 function Container({
   children,
@@ -283,12 +225,3 @@ function Container({
     </div>
   );
 }
-
-
-
-
-
-
-
-
-

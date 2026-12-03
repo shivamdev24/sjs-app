@@ -1,5 +1,7 @@
 // "use client";
 
+// import { useEffect, useState } from "react";
+// import Image from "next/image";
 // import { useActionState } from "react";
 
 // import { createServiceAction } from "@/actions/services/actions";
@@ -29,18 +31,69 @@
 //   categories: ServiceCategory[];
 // }
 
+// const MAX_IMAGE_SIZE = 5 * 1024 * 1024;
+
+// const ALLOWED_IMAGE_TYPES = [
+//   "image/jpeg",
+//   "image/png",
+//   "image/webp",
+//   "image/avif",
+// ];
+
 // export default function ServiceForm({ categories }: ServiceFormProps) {
 //   const [state, formAction, isPending] = useActionState(
 //     createServiceAction,
 //     initialState,
 //   );
 
+//   const [preview, setPreview] = useState<string | null>(null);
+//   const [imageError, setImageError] = useState("");
+
+//   useEffect(() => {
+//     return () => {
+//       if (preview) {
+//         URL.revokeObjectURL(preview);
+//       }
+//     };
+//   }, [preview]);
+
+//   function handleImageChange(event: React.ChangeEvent<HTMLInputElement>) {
+//     const file = event.target.files?.[0];
+
+//     setImageError("");
+
+//     if (!file) {
+//       setPreview(null);
+//       return;
+//     }
+
+//     if (file.size > MAX_IMAGE_SIZE) {
+//       setImageError("Image must be smaller than 5 MB.");
+//       event.target.value = "";
+//       setPreview(null);
+//       return;
+//     }
+
+//     if (!ALLOWED_IMAGE_TYPES.includes(file.type)) {
+//       setImageError("Only JPEG, PNG, WebP, and AVIF images are allowed.");
+//       event.target.value = "";
+//       setPreview(null);
+//       return;
+//     }
+
+//     setPreview(URL.createObjectURL(file));
+//   }
+
 //   function getFieldError(field: string) {
 //     return state.errors?.[field]?.[0];
 //   }
 
 //   return (
-//     <form action={formAction} className="space-y-6 p-6 rounded-md bg-white">
+//     <form
+//       action={formAction}
+//       encType="multipart/form-data"
+//       className="space-y-6 rounded-md bg-white p-6"
+//     >
 //       {state.message && (
 //         <div
 //           className={`rounded-md border p-3 text-sm ${
@@ -54,12 +107,13 @@
 //       )}
 
 //       <div className="grid gap-6 md:grid-cols-2">
+//         {/* SERVICE NAME */}
 //         <div className="space-y-2">
 //           <Label htmlFor="name">Service Name *</Label>
 //           <Input
 //             id="name"
 //             name="name"
-//             placeholder="e.g. Website Development"
+//             placeholder="e.g. Kundli Matching"
 //             required
 //             minLength={2}
 //             maxLength={100}
@@ -68,10 +122,27 @@
 //             <p className="text-sm text-destructive">{getFieldError("name")}</p>
 //           )}
 //         </div>
+//         {/* FEATURED STATUS */}
+//         <div className="flex items-center gap-3">
+//           <input
+//             id="isFeatured"
+//             name="isFeatured"
+//             type="checkbox"
+//             value="true"
+//             className="size-4 rounded border-input"
+//           />
+//           <div>
+//             <Label htmlFor="isFeatured">Feature on homepage</Label>
+//             <p className="text-xs text-muted-foreground">
+//               Display this service in the homepage featured section.
+//             </p>
+//           </div>
+//         </div>
 
+//         {/* SLUG */}
 //         <div className="space-y-2">
 //           <Label htmlFor="slug">Slug</Label>
-//           <Input id="slug" name="slug" placeholder="website-development" />
+//           <Input id="slug" name="slug" placeholder="kundli-matching" />
 //           <p className="text-xs text-muted-foreground">
 //             Leave blank to generate automatically.
 //           </p>
@@ -80,6 +151,7 @@
 //           )}
 //         </div>
 
+//         {/* CATEGORY */}
 //         <div className="space-y-2">
 //           <Label htmlFor="categoryId">Category *</Label>
 //           <select
@@ -105,13 +177,14 @@
 //           )}
 //         </div>
 
+//         {/* PRICE */}
 //         <div className="space-y-2">
-//           <Label htmlFor="price">Price (₹) *</Label>
+//           <Label htmlFor="price">Starting Price (₹) *</Label>
 //           <Input
 //             id="price"
 //             name="price"
 //             type="number"
-//             placeholder="0.00"
+//             placeholder="1100"
 //             min="0"
 //             step="0.01"
 //             required
@@ -121,6 +194,7 @@
 //           )}
 //         </div>
 
+//         {/* DURATION */}
 //         <div className="space-y-2">
 //           <Label htmlFor="duration">Duration (minutes)</Label>
 //           <Input
@@ -137,21 +211,79 @@
 //             </p>
 //           )}
 //         </div>
-
-//         {/* <div className="space-y-2">
-//           <Label htmlFor="image">Image URL</Label>
-//           <Input
-//             id="image"
-//             name="image"
-//             type="url"
-//             placeholder="https://example.com/image.jpg"
-//           />
-//           {getFieldError("image") && (
-//             <p className="text-sm text-destructive">{getFieldError("image")}</p>
-//           )}
-//         </div> */}
+//       </div>
+//       {/* PRICING TYPE */}
+//       <div className="space-y-2">
+//         <Label htmlFor="pricingType">Pricing Type *</Label>
+//         <select
+//           id="pricingType"
+//           name="pricingType"
+//           defaultValue="STARTING_FROM"
+//           required
+//           className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm"
+//         >
+//           <option value="FIXED">Fixed Price</option>
+//           <option value="STARTING_FROM">Starting From</option>
+//         </select>
+//         <p className="text-xs text-muted-foreground">
+//           Choose whether the displayed price is final or an estimated starting
+//           price.
+//         </p>
+//         {getFieldError("pricingType") && (
+//           <p className="text-sm text-destructive">
+//             {getFieldError("pricingType")}
+//           </p>
+//         )}
 //       </div>
 
+//       {/* SERVICE IMAGE */}
+//       <div className="space-y-3">
+//         <div className="space-y-1">
+//           <Label htmlFor="image">Service Image *</Label>
+//           <p className="text-sm text-muted-foreground">
+//             Upload an image for your service card. A 5:3 landscape image is
+//             recommended.
+//           </p>
+//         </div>
+
+//         <Input
+//           id="image"
+//           name="image"
+//           type="file"
+//           accept="image/jpeg,image/png,image/webp,image/avif"
+//           required
+//           onChange={handleImageChange}
+//           className="cursor-pointer"
+//         />
+
+//         <p className="text-xs text-muted-foreground">
+//           JPEG, PNG, WebP or AVIF. Maximum size: 5 MB.
+//         </p>
+
+//         {imageError && <p className="text-sm text-destructive">{imageError}</p>}
+
+//         {getFieldError("image") && (
+//           <p className="text-sm text-destructive">{getFieldError("image")}</p>
+//         )}
+
+//         {preview && (
+//           <div className="relative mt-3 aspect-[5/3] w-full max-w-xl overflow-hidden rounded-xl border bg-muted">
+//             <Image
+//               src={preview}
+//               alt="Service image preview"
+//               fill
+//               unoptimized
+//               className="object-cover"
+//               sizes="(max-width: 768px) 100vw, 576px"
+//             />
+//             <div className="absolute bottom-3 left-3 rounded-md bg-black/60 px-3 py-1 text-xs text-white">
+//               Image Preview
+//             </div>
+//           </div>
+//         )}
+//       </div>
+
+//       {/* DESCRIPTION */}
 //       <div className="space-y-2">
 //         <Label htmlFor="description">Description</Label>
 //         <Textarea
@@ -168,6 +300,7 @@
 //         )}
 //       </div>
 
+//       {/* ACTIVE STATUS */}
 //       <div className="flex items-center gap-3">
 //         <input
 //           id="isActive"
@@ -180,9 +313,10 @@
 //         <Label htmlFor="isActive">Active service</Label>
 //       </div>
 
+//       {/* SUBMIT */}
 //       <div className="flex justify-end">
-//         <Button type="submit" disabled={isPending}>
-//           {isPending ? "Creating..." : "Create Service"}
+//         <Button type="submit" disabled={isPending || !!imageError}>
+//           {isPending ? "Uploading & Creating..." : "Create Service"}
 //         </Button>
 //       </div>
 //     </form>
@@ -191,9 +325,24 @@
 
 "use client";
 
-import { useEffect, useState } from "react";
+import { useActionState, useEffect, useRef, useState } from "react";
+import type { ChangeEvent, ElementType, ReactNode } from "react";
 import Image from "next/image";
-import { useActionState } from "react";
+import {
+  AlertCircle,
+  BadgeIndianRupee,
+  BriefcaseBusiness,
+  CheckCircle2,
+  Clock3,
+  FileText,
+  FolderOpen,
+  ImagePlus,
+  LoaderCircle,
+  Sparkles,
+  Tag,
+  Upload,
+  X,
+} from "lucide-react";
 
 import { createServiceAction } from "@/actions/services/actions";
 
@@ -231,6 +380,56 @@ const ALLOWED_IMAGE_TYPES = [
   "image/avif",
 ];
 
+function FormSection({
+  icon: Icon,
+  title,
+  description,
+  children,
+}: {
+  icon: ElementType;
+  title: string;
+  description: string;
+  children: ReactNode;
+}) {
+  return (
+    <section className="space-y-5">
+      <div className="flex items-start gap-3 border-b border-[#eadfce] pb-4 dark:border-[#57302b]">
+        <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-[#f9e9d6] text-[#a80707] dark:bg-[#49201a] dark:text-[#f2b84b]">
+          <Icon className="size-5" />
+        </div>
+
+        <div>
+          <h3 className="font-bold text-[#5c201d] dark:text-[#f8e9d0]">
+            {title}
+          </h3>
+          <p className="mt-1 text-xs leading-5 text-[#92786b] dark:text-[#bda195]">
+            {description}
+          </p>
+        </div>
+      </div>
+
+      {children}
+    </section>
+  );
+}
+
+function FieldError({ message }: { message?: string }) {
+  if (!message) return null;
+
+  return (
+    <p className="flex items-center gap-1.5 text-xs font-medium text-red-600 dark:text-red-400">
+      <AlertCircle className="size-3.5 shrink-0" />
+      {message}
+    </p>
+  );
+}
+
+const inputClass =
+  "h-11 rounded-xl border-[#e3d5c2] bg-[#fffdf9] text-[#5c201d] shadow-sm placeholder:text-[#b8a89b] focus-visible:border-[#a80707] focus-visible:ring-[#a80707]/20 dark:border-[#57302b] dark:bg-[#1f0c0b] dark:text-[#f8e9d0] dark:placeholder:text-[#8f7267] dark:focus-visible:border-[#f2b84b] dark:focus-visible:ring-[#f2b84b]/20";
+
+const selectClass =
+  "flex h-11 w-full rounded-xl border border-[#e3d5c2] bg-[#fffdf9] px-3 py-2 text-sm text-[#5c201d] shadow-sm outline-none transition focus:border-[#a80707] focus:ring-2 focus:ring-[#a80707]/20 dark:border-[#57302b] dark:bg-[#1f0c0b] dark:text-[#f8e9d0] dark:focus:border-[#f2b84b] dark:focus:ring-[#f2b84b]/20";
+
 export default function ServiceForm({ categories }: ServiceFormProps) {
   const [state, formAction, isPending] = useActionState(
     createServiceAction,
@@ -239,6 +438,7 @@ export default function ServiceForm({ categories }: ServiceFormProps) {
 
   const [preview, setPreview] = useState<string | null>(null);
   const [imageError, setImageError] = useState("");
+  const fileInputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     return () => {
@@ -248,7 +448,11 @@ export default function ServiceForm({ categories }: ServiceFormProps) {
     };
   }, [preview]);
 
-  function handleImageChange(event: React.ChangeEvent<HTMLInputElement>) {
+  function getFieldError(field: string) {
+    return state.errors?.[field]?.[0];
+  }
+
+  function handleImageChange(event: ChangeEvent<HTMLInputElement>) {
     const file = event.target.files?.[0];
 
     setImageError("");
@@ -275,239 +479,380 @@ export default function ServiceForm({ categories }: ServiceFormProps) {
     setPreview(URL.createObjectURL(file));
   }
 
-  function getFieldError(field: string) {
-    return state.errors?.[field]?.[0];
+  function removeImage() {
+    if (fileInputRef.current) {
+      fileInputRef.current.value = "";
+    }
+
+    setPreview(null);
+    setImageError("");
   }
 
   return (
     <form
       action={formAction}
       encType="multipart/form-data"
-      className="space-y-6 rounded-md bg-white p-6"
+      className="overflow-hidden rounded-3xl border border-[#e8dccb] bg-white shadow-sm dark:border-[#57302b] dark:bg-[#2b1110]"
     >
-      {state.message && (
-        <div
-          className={`rounded-md border p-3 text-sm ${
-            state.success
-              ? "border-green-500/30 bg-green-500/10 text-green-700 dark:text-green-400"
-              : "border-destructive/30 bg-destructive/10 text-destructive"
-          }`}
-        >
-          {state.message}
-        </div>
-      )}
-
-      <div className="grid gap-6 md:grid-cols-2">
-        {/* SERVICE NAME */}
-        <div className="space-y-2">
-          <Label htmlFor="name">Service Name *</Label>
-          <Input
-            id="name"
-            name="name"
-            placeholder="e.g. Kundli Matching"
-            required
-            minLength={2}
-            maxLength={100}
-          />
-          {getFieldError("name") && (
-            <p className="text-sm text-destructive">{getFieldError("name")}</p>
-          )}
-        </div>
-        {/* FEATURED STATUS */}
-        <div className="flex items-center gap-3">
-          <input
-            id="isFeatured"
-            name="isFeatured"
-            type="checkbox"
-            value="true"
-            className="size-4 rounded border-input"
-          />
-          <div>
-            <Label htmlFor="isFeatured">Feature on homepage</Label>
-            <p className="text-xs text-muted-foreground">
-              Display this service in the homepage featured section.
-            </p>
+      <div className="flex flex-col gap-3 border-b border-[#eee4d6] bg-gradient-to-r from-[#fffaf0] to-white px-6 py-5 dark:border-[#57302b] dark:from-[#351613] dark:to-[#2b1110] sm:flex-row sm:items-center sm:justify-between sm:px-8">
+        <div>
+          <div className="flex items-center gap-2">
+            <Sparkles className="size-4 text-[#c89222]" />
+            <span className="text-xs font-bold tracking-[0.15em] text-[#a80707] dark:text-[#f2b84b]">
+              NEW SERVICE
+            </span>
           </div>
-        </div>
-
-        {/* SLUG */}
-        <div className="space-y-2">
-          <Label htmlFor="slug">Slug</Label>
-          <Input id="slug" name="slug" placeholder="kundli-matching" />
-          <p className="text-xs text-muted-foreground">
-            Leave blank to generate automatically.
+          <h2 className="mt-1 text-xl font-bold text-[#5c201d] dark:text-[#f8e9d0]">
+            Service Information
+          </h2>
+          <p className="mt-1 text-xs text-[#92786b] dark:text-[#bda195]">
+            Complete the details below to publish your service.
           </p>
-          {getFieldError("slug") && (
-            <p className="text-sm text-destructive">{getFieldError("slug")}</p>
-          )}
         </div>
 
-        {/* CATEGORY */}
-        <div className="space-y-2">
-          <Label htmlFor="categoryId">Category *</Label>
-          <select
-            id="categoryId"
-            name="categoryId"
-            required
-            defaultValue=""
-            className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm"
+        <div className="flex items-center gap-2 self-start rounded-full border border-[#e8d8b8] bg-[#fff8e9] px-3 py-1.5 text-xs font-semibold text-[#986a18] dark:border-[#765322] dark:bg-[#3c2912] dark:text-[#f2c66f] sm:self-center">
+          <span className="size-2 rounded-full bg-emerald-500" />
+          Required fields marked *
+        </div>
+      </div>
+
+      <div className="space-y-9 p-5 sm:p-8">
+        {state.message && (
+          <div
+            role="status"
+            className={`flex items-start gap-3 rounded-2xl border p-4 text-sm ${
+              state.success
+                ? "border-emerald-200 bg-emerald-50 text-emerald-800 dark:border-emerald-900 dark:bg-emerald-950/40 dark:text-emerald-300"
+                : "border-red-200 bg-red-50 text-red-700 dark:border-red-900 dark:bg-red-950/40 dark:text-red-300"
+            }`}
           >
-            <option value="" disabled>
-              Select a category
-            </option>
-            {categories.map((category) => (
-              <option key={category.id} value={category.id}>
-                {category.name}
-              </option>
-            ))}
-          </select>
-          {getFieldError("categoryId") && (
-            <p className="text-sm text-destructive">
-              {getFieldError("categoryId")}
-            </p>
-          )}
-        </div>
+            {state.success ? (
+              <CheckCircle2 className="mt-0.5 size-5 shrink-0" />
+            ) : (
+              <AlertCircle className="mt-0.5 size-5 shrink-0" />
+            )}
+            <p>{state.message}</p>
+          </div>
+        )}
 
-        {/* PRICE */}
-        <div className="space-y-2">
-          <Label htmlFor="price">Starting Price (₹) *</Label>
-          <Input
-            id="price"
-            name="price"
-            type="number"
-            placeholder="1100"
-            min="0"
-            step="0.01"
-            required
-          />
-          {getFieldError("price") && (
-            <p className="text-sm text-destructive">{getFieldError("price")}</p>
-          )}
-        </div>
-
-        {/* DURATION */}
-        <div className="space-y-2">
-          <Label htmlFor="duration">Duration (minutes)</Label>
-          <Input
-            id="duration"
-            name="duration"
-            type="number"
-            placeholder="e.g. 60"
-            min="1"
-            step="1"
-          />
-          {getFieldError("duration") && (
-            <p className="text-sm text-destructive">
-              {getFieldError("duration")}
-            </p>
-          )}
-        </div>
-      </div>
-      {/* PRICING TYPE */}
-      <div className="space-y-2">
-        <Label htmlFor="pricingType">Pricing Type *</Label>
-        <select
-          id="pricingType"
-          name="pricingType"
-          defaultValue="STARTING_FROM"
-          required
-          className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm"
+        <FormSection
+          icon={BriefcaseBusiness}
+          title="Basic Information"
+          description="Enter the service name, category, and URL identifier."
         >
-          <option value="FIXED">Fixed Price</option>
-          <option value="STARTING_FROM">Starting From</option>
-        </select>
-        <p className="text-xs text-muted-foreground">
-          Choose whether the displayed price is final or an estimated starting
-          price.
-        </p>
-        {getFieldError("pricingType") && (
-          <p className="text-sm text-destructive">
-            {getFieldError("pricingType")}
-          </p>
-        )}
-      </div>
+          <div className="grid gap-5 md:grid-cols-2">
+            <div className="space-y-2">
+              <Label
+                htmlFor="name"
+                className="text-[#5c201d] dark:text-[#f1d9c3]"
+              >
+                Service Name *
+              </Label>
+              <Input
+                id="name"
+                name="name"
+                placeholder="e.g. Kundli Matching"
+                required
+                minLength={2}
+                maxLength={100}
+                className={inputClass}
+              />
+              <FieldError message={getFieldError("name")} />
+            </div>
 
-      {/* SERVICE IMAGE */}
-      <div className="space-y-3">
-        <div className="space-y-1">
-          <Label htmlFor="image">Service Image *</Label>
-          <p className="text-sm text-muted-foreground">
-            Upload an image for your service card. A 5:3 landscape image is
-            recommended.
-          </p>
-        </div>
+            <div className="space-y-2">
+              <Label
+                htmlFor="categoryId"
+                className="text-[#5c201d] dark:text-[#f1d9c3]"
+              >
+                Service Category *
+              </Label>
+              <select
+                id="categoryId"
+                name="categoryId"
+                required
+                defaultValue=""
+                className={selectClass}
+              >
+                <option value="" disabled>
+                  Select a category
+                </option>
+                {categories.map((category) => (
+                  <option key={category.id} value={category.id}>
+                    {category.name}
+                  </option>
+                ))}
+              </select>
+              <FieldError message={getFieldError("categoryId")} />
+            </div>
 
-        <Input
-          id="image"
-          name="image"
-          type="file"
-          accept="image/jpeg,image/png,image/webp,image/avif"
-          required
-          onChange={handleImageChange}
-          className="cursor-pointer"
-        />
-
-        <p className="text-xs text-muted-foreground">
-          JPEG, PNG, WebP or AVIF. Maximum size: 5 MB.
-        </p>
-
-        {imageError && <p className="text-sm text-destructive">{imageError}</p>}
-
-        {getFieldError("image") && (
-          <p className="text-sm text-destructive">{getFieldError("image")}</p>
-        )}
-
-        {preview && (
-          <div className="relative mt-3 aspect-[5/3] w-full max-w-xl overflow-hidden rounded-xl border bg-muted">
-            <Image
-              src={preview}
-              alt="Service image preview"
-              fill
-              unoptimized
-              className="object-cover"
-              sizes="(max-width: 768px) 100vw, 576px"
-            />
-            <div className="absolute bottom-3 left-3 rounded-md bg-black/60 px-3 py-1 text-xs text-white">
-              Image Preview
+            <div className="space-y-2 md:col-span-2">
+              <Label
+                htmlFor="slug"
+                className="text-[#5c201d] dark:text-[#f1d9c3]"
+              >
+                URL Slug
+              </Label>
+              <Input
+                id="slug"
+                name="slug"
+                placeholder="kundli-matching"
+                className={inputClass}
+              />
+              <p className="text-xs text-[#92786b] dark:text-[#bda195]">
+                Leave blank to generate the slug automatically.
+              </p>
+              <FieldError message={getFieldError("slug")} />
             </div>
           </div>
-        )}
+        </FormSection>
+
+        <FormSection
+          icon={BadgeIndianRupee}
+          title="Pricing & Duration"
+          description="Configure the service price and estimated completion time."
+        >
+          <div className="grid gap-5 md:grid-cols-2">
+            <div className="space-y-2">
+              <Label
+                htmlFor="price"
+                className="text-[#5c201d] dark:text-[#f1d9c3]"
+              >
+                Starting Price (₹) *
+              </Label>
+              <Input
+                id="price"
+                name="price"
+                type="number"
+                placeholder="1100"
+                min="0"
+                step="0.01"
+                required
+                className={inputClass}
+              />
+              <FieldError message={getFieldError("price")} />
+            </div>
+
+            <div className="space-y-2">
+              <Label
+                htmlFor="pricingType"
+                className="text-[#5c201d] dark:text-[#f1d9c3]"
+              >
+                Pricing Type *
+              </Label>
+              <select
+                id="pricingType"
+                name="pricingType"
+                defaultValue="STARTING_FROM"
+                required
+                className={selectClass}
+              >
+                <option value="FIXED">Fixed Price</option>
+                <option value="STARTING_FROM">Starting From</option>
+              </select>
+              <FieldError message={getFieldError("pricingType")} />
+            </div>
+
+            <div className="space-y-2">
+              <Label
+                htmlFor="duration"
+                className="text-[#5c201d] dark:text-[#f1d9c3]"
+              >
+                <span className="inline-flex items-center gap-1.5">
+                  <Clock3 className="size-3.5" />
+                  Duration (minutes)
+                </span>
+              </Label>
+              <Input
+                id="duration"
+                name="duration"
+                type="number"
+                placeholder="e.g. 60"
+                min="1"
+                step="1"
+                className={inputClass}
+              />
+              <FieldError message={getFieldError("duration")} />
+            </div>
+          </div>
+        </FormSection>
+
+        <FormSection
+          icon={ImagePlus}
+          title="Service Image"
+          description="Upload an attractive image for your service card."
+        >
+          <div className="space-y-4">
+            <input
+              ref={fileInputRef}
+              id="image"
+              name="image"
+              type="file"
+              accept="image/jpeg,image/png,image/webp,image/avif"
+              required
+              onChange={handleImageChange}
+              className="sr-only"
+            />
+
+            {preview ? (
+              <div className="relative max-w-2xl overflow-hidden rounded-2xl border border-[#e8dccb] bg-[#f8f3eb] dark:border-[#57302b] dark:bg-[#1f0c0b]">
+                <div className="relative aspect-[5/3] w-full">
+                  <Image
+                    src={preview}
+                    alt="Service image preview"
+                    fill
+                    unoptimized
+                    className="object-cover"
+                    sizes="(max-width: 768px) 100vw, 672px"
+                  />
+                </div>
+
+                <div className="flex items-center justify-between gap-3 border-t border-[#e8dccb] bg-white p-3 dark:border-[#57302b] dark:bg-[#2b1110]">
+                  <div className="flex min-w-0 items-center gap-2 text-sm font-medium text-emerald-700 dark:text-emerald-400">
+                    <CheckCircle2 className="size-4 shrink-0" />
+                    Image selected
+                  </div>
+
+                  <Button
+                    type="button"
+                    variant="outline"
+                    size="sm"
+                    onClick={removeImage}
+                    className="shrink-0 rounded-lg border-red-200 text-red-600 hover:bg-red-50 hover:text-red-700 dark:border-red-900 dark:hover:bg-red-950"
+                  >
+                    <X className="mr-1.5 size-3.5" />
+                    Remove
+                  </Button>
+                </div>
+              </div>
+            ) : (
+              <button
+                type="button"
+                onClick={() => fileInputRef.current?.click()}
+                className="flex w-full max-w-2xl flex-col items-center justify-center rounded-2xl border-2 border-dashed border-[#ddcbb1] bg-[#fffaf2] px-5 py-10 text-center transition hover:border-[#a80707] hover:bg-[#fff5e8] dark:border-[#654139] dark:bg-[#1f0c0b] dark:hover:border-[#f2b84b] dark:hover:bg-[#321512]"
+              >
+                <div className="flex size-14 items-center justify-center rounded-2xl bg-[#f8e9d6] text-[#a80707] dark:bg-[#49201a] dark:text-[#f2b84b]">
+                  <Upload className="size-6" />
+                </div>
+
+                <span className="mt-4 text-sm font-bold text-[#5c201d] dark:text-[#f8e9d0]">
+                  Click to upload service image
+                </span>
+                <span className="mt-1 text-xs text-[#92786b] dark:text-[#bda195]">
+                  JPEG, PNG, WebP or AVIF
+                </span>
+                <span className="mt-3 rounded-full bg-white px-3 py-1 text-[11px] font-semibold text-[#a80707] shadow-sm dark:bg-[#49201a] dark:text-[#f2b84b]">
+                  Maximum file size: 5 MB
+                </span>
+              </button>
+            )}
+
+            <p className="text-xs text-[#92786b] dark:text-[#bda195]">
+              Recommended aspect ratio: 5:3 landscape.
+            </p>
+
+            {imageError && <FieldError message={imageError} />}
+            <FieldError message={getFieldError("image")} />
+          </div>
+        </FormSection>
+
+        <FormSection
+          icon={FileText}
+          title="Description"
+          description="Explain what customers can expect from this service."
+        >
+          <div className="space-y-2">
+            <Label
+              htmlFor="description"
+              className="text-[#5c201d] dark:text-[#f1d9c3]"
+            >
+              Service Description
+            </Label>
+            <Textarea
+              id="description"
+              name="description"
+              placeholder="Describe the service, its benefits, and what is included..."
+              rows={5}
+              maxLength={2000}
+              className="resize-y rounded-xl border-[#e3d5c2] bg-[#fffdf9] text-[#5c201d] placeholder:text-[#b8a89b] focus-visible:border-[#a80707] focus-visible:ring-[#a80707]/20 dark:border-[#57302b] dark:bg-[#1f0c0b] dark:text-[#f8e9d0] dark:placeholder:text-[#8f7267] dark:focus-visible:border-[#f2b84b]"
+            />
+            <FieldError message={getFieldError("description")} />
+          </div>
+        </FormSection>
+
+        <FormSection
+          icon={Tag}
+          title="Visibility & Promotion"
+          description="Control whether this service is active and featured."
+        >
+          <div className="grid gap-4 sm:grid-cols-2">
+            <label
+              htmlFor="isActive"
+              className="flex cursor-pointer items-start gap-3 rounded-2xl border border-emerald-200 bg-emerald-50/70 p-4 transition hover:bg-emerald-50 dark:border-emerald-900 dark:bg-emerald-950/20 dark:hover:bg-emerald-950/40"
+            >
+              <input
+                id="isActive"
+                name="isActive"
+                type="checkbox"
+                value="true"
+                defaultChecked
+                className="mt-1 size-4 accent-emerald-600"
+              />
+              <span>
+                <span className="block text-sm font-bold text-emerald-800 dark:text-emerald-300">
+                  Active Service
+                </span>
+                <span className="mt-1 block text-xs leading-5 text-emerald-700/80 dark:text-emerald-400/80">
+                  Make this service available to customers.
+                </span>
+              </span>
+            </label>
+
+            <label
+              htmlFor="isFeatured"
+              className="flex cursor-pointer items-start gap-3 rounded-2xl border border-amber-200 bg-amber-50/70 p-4 transition hover:bg-amber-50 dark:border-amber-900 dark:bg-amber-950/20 dark:hover:bg-amber-950/40"
+            >
+              <input
+                id="isFeatured"
+                name="isFeatured"
+                type="checkbox"
+                value="true"
+                className="mt-1 size-4 accent-amber-600"
+              />
+              <span>
+                <span className="block text-sm font-bold text-amber-800 dark:text-amber-300">
+                  Feature on Homepage
+                </span>
+                <span className="mt-1 block text-xs leading-5 text-amber-700/80 dark:text-amber-400/80">
+                  Highlight this service in the homepage featured section.
+                </span>
+              </span>
+            </label>
+          </div>
+        </FormSection>
       </div>
 
-      {/* DESCRIPTION */}
-      <div className="space-y-2">
-        <Label htmlFor="description">Description</Label>
-        <Textarea
-          id="description"
-          name="description"
-          placeholder="Describe the service..."
-          rows={5}
-          maxLength={2000}
-        />
-        {getFieldError("description") && (
-          <p className="text-sm text-destructive">
-            {getFieldError("description")}
-          </p>
-        )}
-      </div>
+      <div className="flex flex-col-reverse gap-3 border-t border-[#eee4d6] bg-[#fffaf2] px-5 py-5 dark:border-[#57302b] dark:bg-[#351613] sm:flex-row sm:items-center sm:justify-between sm:px-8">
+        <p className="text-xs text-[#92786b] dark:text-[#bda195]">
+          Review all details before creating the service.
+        </p>
 
-      {/* ACTIVE STATUS */}
-      <div className="flex items-center gap-3">
-        <input
-          id="isActive"
-          name="isActive"
-          type="checkbox"
-          value="true"
-          defaultChecked
-          className="size-4 rounded border-input"
-        />
-        <Label htmlFor="isActive">Active service</Label>
-      </div>
-
-      {/* SUBMIT */}
-      <div className="flex justify-end">
-        <Button type="submit" disabled={isPending || !!imageError}>
-          {isPending ? "Uploading & Creating..." : "Create Service"}
+        <Button
+          type="submit"
+          disabled={isPending || !!imageError}
+          className="h-11 rounded-xl bg-[#a80707] px-6 font-semibold text-white shadow-md shadow-[#a80707]/15 transition hover:bg-[#850606] disabled:opacity-60 dark:bg-[#f2b84b] dark:text-[#35120e] dark:hover:bg-[#e4a72f]"
+        >
+          {isPending ? (
+            <>
+              <LoaderCircle className="mr-2 size-4 animate-spin" />
+              Uploading & Creating...
+            </>
+          ) : (
+            <>
+              <CheckCircle2 className="mr-2 size-4" />
+              Create Service
+            </>
+          )}
         </Button>
       </div>
     </form>
