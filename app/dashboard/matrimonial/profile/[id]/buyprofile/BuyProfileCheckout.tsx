@@ -211,7 +211,7 @@ export default function BuyProfileCheckout({
 
       // Create payment and Razorpay order.
       const response = await fetch(
-        "/api/v1/matrimonial/profile-purchase/create",
+        "/api/v1/matrimonial/profile-purchases/create",
         {
           method: "POST",
           headers: {
@@ -260,7 +260,7 @@ export default function BuyProfileCheckout({
 
             // Verify payment on the server.
             const verifyResponse = await fetch(
-              "/api/v1/matrimonial/profile-purchase/verify",
+              "/api/v1/matrimonial/profile-purchases/verify",
               {
                 method: "POST",
                 headers: {
