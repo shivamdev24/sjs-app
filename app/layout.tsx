@@ -103,6 +103,8 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import StoreProvider from "@/providers/store-provider";
 import { BannerModal } from "@/components/banner-modal";
+import { Suspense } from "react";
+import NavigationLoader from "@/components/NavigationLoader";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -182,6 +184,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="min-h-full flex flex-col">
         <StoreProvider>
           {children}
+
+          <Suspense fallback={null}>
+            <NavigationLoader />
+          </Suspense>
 
           <BannerModal />
         </StoreProvider>

@@ -494,7 +494,7 @@ export function SignupForm({
       {/* Legal */}
       <div className="px-4 text-center">
         <p className="text-xs leading-6 text-muted-foreground">
-          By creating an account, you agree to our{" "}
+          By creating an account, you agree to our .
           <Link
             href="/terms-of-service"
             className="font-medium text-brand-maroon underline underline-offset-4 hover:text-brand-gold dark:text-brand-gold"
@@ -508,7 +508,6 @@ export function SignupForm({
           >
             Privacy Policy
           </Link>
-          .
         </p>
       </div>
     </div>

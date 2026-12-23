@@ -6,8 +6,10 @@ export async function enforceRateLimit(
   windowSeconds: number,
 ) {
   const redisKey = `auth:rate:${key}`;
+  console.log(
+    `Rate limit check for key: ${redisKey}, limit: ${limit}, window: ${windowSeconds}s`,
+  );
   const count = await redis.incr(redisKey);
-
   if (count === 1) {
     await redis.expire(redisKey, windowSeconds);
   }

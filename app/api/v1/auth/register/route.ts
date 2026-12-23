@@ -6,27 +6,29 @@ import {
   SESSION_COOKIE,
   sessionCookieOptions,
 } from "@/lib/auth/session";
-// import { enforceRateLimit } from "@/lib/auth/rate-limit";
+import { enforceRateLimit } from "@/lib/auth/rate-limit";
 import { registerSchema } from "@/lib/validation/auth";
 
 export async function POST(request: NextRequest) {
   try {
-    // const ip =
-    //   request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ??
-    //   "unknown";
-    // const limit = await enforceRateLimit(`register:${ip}`, 5, 60 * 15);
-    // if (!limit.allowed) {
-    //   return NextResponse.json(
-    //     { error: "Too many attempts. Try again later." },
-    //     {
-    //       status: 429,
-    //       headers: { "Retry-After": String(limit.retryAfter) },
-    //     },
-    //   );
-    // }
+    const ip =
+      request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ??
+      "unknown";
+    const limit = await enforceRateLimit(`register:${ip}`, 5, 60 * 15);
+    if (!limit.allowed) {
+      return NextResponse.json(
+        { error: "Too many attempts. Try again later." },
+        {
+          status: 429,
+          headers: { "Retry-After": String(limit.retryAfter) },
+        },
+      );
+    }
 
     const body: unknown = await request.json();
     const parsed = registerSchema.safeParse(body);
+    console.log("Received registration data:", body);
+    console.log("Parsed registration data:", parsed);
     if (!parsed.success)
       return NextResponse.json(
         { error: "Invalid registration details" },
@@ -56,8 +58,9 @@ export async function POST(request: NextRequest) {
         username: parsed.data.name,
         email: parsed.data.email,
         passwordHash,
-        role: "SUPER_ADMIN",
+        role: "USER",
         isActive: true,
+        emailVerified: "2026-12-13 15:43:42.524+00" as unknown as Date,
       },
       select: { id: true, email: true, role: true, createdAt: true },
     });

@@ -1,10 +1,11 @@
-import "server-only";
-
 import prisma from "@/lib/prisma";
 
-import { createHash } from "node:crypto";
+import "server-only";
+
 import { AuthTokenType } from "@/generated/prisma/client";
 import { createAuthToken } from "@/lib/auth/token";
+
+import { hashToken, TOKEN_PATTERN } from "@/lib/auth/token";
 
 export async function createEmailVerification(userId: string) {
   const user = await prisma.user.findUnique({
@@ -36,7 +37,7 @@ export async function createEmailVerification(userId: string) {
     throw new Error("APP_URL is not configured.");
   }
 
-  const verificationUrl = new URL("/auth/verify-email", appUrl);
+  const verificationUrl = new URL("/verify-email", appUrl);
   verificationUrl.searchParams.set("token", token);
 
   return {
@@ -45,15 +46,22 @@ export async function createEmailVerification(userId: string) {
     expiresAt,
   };
 }
+export type VerifyEmailResult =
+  | { success: true }
+  | { success: false; reason: "invalid" | "expired" | "inactive" };
 
-export async function verifyEmail(rawToken: string) {
-  if (!/^[a-f0-9]{64}$/i.test(rawToken)) {
-    return { success: false, message: "Invalid or expired verification link." };
-  }
+const INVALID: VerifyEmailResult = { success: false, reason: "invalid" };
 
-  const tokenHash = createHash("sha256").update(rawToken).digest("hex");
+export async function verifyEmail(
+  rawToken: string,
+): Promise<VerifyEmailResult> {
+  if (!TOKEN_PATTERN.test(rawToken)) return INVALID;
 
-  return prisma.$transaction(async (tx) => {
+  const tokenHash = hashToken(rawToken);
+
+  return prisma.$transaction(async (tx): Promise<VerifyEmailResult> => {
+    const now = new Date();
+
     const authToken = await tx.authToken.findUnique({
       where: { tokenHash },
       select: {
@@ -68,47 +76,40 @@ export async function verifyEmail(rawToken: string) {
     if (
       !authToken ||
       authToken.type !== AuthTokenType.EMAIL_VERIFICATION ||
-      authToken.usedAt !== null ||
-      authToken.expiresAt <= new Date()
+      authToken.usedAt !== null
     ) {
-      return {
-        success: false,
-        message: "Invalid or expired verification link.",
-      };
+      return INVALID;
     }
 
+    if (authToken.expiresAt <= now) {
+      return { success: false, reason: "expired" };
+    }
+
+    // Check the account before consuming the token, so a deactivated user's
+    // link stays unused.
+    const user = await tx.user.findUnique({
+      where: { id: authToken.userId },
+      select: { isActive: true, emailVerified: true },
+    });
+    if (!user) return INVALID;
+    if (!user.isActive) return { success: false, reason: "inactive" };
+
+    // Single-use guard. If two clicks race, the second update waits for the
+    // row lock, then matches zero rows because usedAt is already set.
     const consumed = await tx.authToken.updateMany({
-      where: {
-        id: authToken.id,
-        usedAt: null,
-        expiresAt: { gt: new Date() },
-      },
-      data: { usedAt: new Date() },
+      where: { id: authToken.id, usedAt: null, expiresAt: { gt: now } },
+      data: { usedAt: now },
     });
+    if (consumed.count !== 1) return INVALID;
 
-    if (consumed.count !== 1) {
-      return {
-        success: false,
-        message: "Invalid or expired verification link.",
-      };
+    // Already verified by an earlier link: treat this click as success.
+    if (!user.emailVerified) {
+      await tx.user.update({
+        where: { id: authToken.userId },
+        data: { emailVerified: now },
+      });
     }
 
-    const updatedUser = await tx.user.updateMany({
-      where: {
-        id: authToken.userId,
-        isActive: true,
-        emailVerified: null,
-      },
-      data: { emailVerified: new Date() },
-    });
-
-    if (updatedUser.count !== 1) {
-      throw new Error("User could not be verified.");
-    }
-
-    return {
-      success: true,
-      message: "Email verified successfully. You can now sign in.",
-    };
+    return { success: true };
   });
 }

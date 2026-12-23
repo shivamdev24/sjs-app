@@ -457,9 +457,9 @@ export async function saveMatrimonialProfile(formData: FormData) {
   }
 
   revalidatePath("/dashboard/matrimonial");
-  revalidatePath("/dashboard/matrimonial/matrimonial-profiles");
 
-  redirect("/dashboard/matrimonial/matrimonial-profiles");
+  revalidatePath("/dashboard/matrimonial/profile");
+  redirect("/dashboard/matrimonial/profile");
 }
 
 /**
@@ -628,10 +628,10 @@ export async function updateProfileAction(
   }
 
   revalidatePath("/dashboard/matrimonial");
-  revalidatePath("/dashboard/matrimonial/matrimonial-profiles");
+  revalidatePath("/dashboard/matrimonial/profile");
   revalidatePath(`/dashboard/matrimonial/profile/${profileId}`);
 
-  redirect("/dashboard/matrimonial/matrimonial-profiles");
+  redirect("/dashboard/matrimonial/profile");
 }
 
 /**
@@ -670,7 +670,7 @@ export async function deleteProfileAction(
     }
   }
 
-  revalidatePath("/dashboard/matrimonial/matrimonial-profiles");
+  revalidatePath("/dashboard/matrimonial/profile");
 
-  redirect("/dashboard/matrimonial/matrimonial-profiles");
+  redirect("/dashboard/matrimonial/profile");
 }

@@ -53,12 +53,11 @@ export default async function Header() {
             className="relative flex shrink-0 items-center"
           >
             <Image
-              src="/images/SJS-logo.png"
+              src="/images/SJS-Logo.png"
               alt="Sanskar Jyotish Sagar"
-              width={100}
-              height={100}
-              priority
-              className="h-[54px] w-[54px] object-contain rounded-lg"
+              width={52}
+              height={52}
+              className="object-contain rounded-lg"
             />
           </Link>
 
@@ -102,8 +101,6 @@ export default async function Header() {
               className="group relative grid h-10 w-10 place-items-center rounded-lg border border-[#741010]/10 text-[#741010] transition-all hover:bg-[#fff8ed]"
             >
               <ShoppingBag className="h-[17px] w-[17px] transition-transform group-hover:scale-110" />
-
-              <CartCount className="absolute -right-1 -top-1 grid h-[16px] min-w-[16px] place-items-center rounded-full bg-[#741010] px-1 text-[8px] font-bold text-white" />
             </Link>
 
             {/* Login */}
@@ -126,9 +123,7 @@ export default async function Header() {
           >
             <ShoppingBag className="h-[17px] w-[17px]" />
 
-            <span className="absolute -right-1 -top-1 grid h-[16px] min-w-[16px] place-items-center rounded-md bg-[#741010] px-1 text-[8px] font-bold text-white">
-              3
-            </span>
+            <CartCount className="absolute -right-1 -top-1 grid h-[16px] min-w-[16px] place-items-center rounded-full bg-[#741010] px-1 text-[8px] font-bold text-white" />
           </Link>
 
           {/* Mobile menu */}
@@ -152,7 +147,7 @@ export default async function Header() {
                     alt="Sanskar Jyotish Sagar"
                     width={52}
                     height={52}
-                    className="object-contain"
+                    className="object-contain rounded-lg"
                   />
                 </SheetTitle>
               </SheetHeader>
@@ -177,23 +172,7 @@ export default async function Header() {
 
                 {/* Mobile actions */}
                 <div className="space-y-3">
-                  <div className="grid grid-cols-2 gap-3">
-                    <Link
-                      href="/wishlist"
-                      className="flex items-center justify-center gap-2 rounded-xl border border-[#741010]/15 py-3 text-xs font-semibold text-[#741010]"
-                    >
-                      <Heart className="h-4 w-4" />
-                      Wishlist
-                    </Link>
-
-                    <Link
-                      href="/cart"
-                      className="flex items-center justify-center gap-2 rounded-xl border border-[#741010]/15 py-3 text-xs font-semibold text-[#741010]"
-                    >
-                      <ShoppingCart className="h-4 w-4" />
-                      Cart
-                    </Link>
-                  </div>
+                  <div className="grid grid-cols-1 gap-3"></div>
 
                   <Link href={href} className="w-full">
                     <Button className="w-full flex gap-1 rounded-xl bg-[#741010] py-6 text-xs font-semibold uppercase tracking-[0.15em] text-white hover:bg-[#5b0808]">
@@ -203,8 +182,8 @@ export default async function Header() {
                   </Link>
 
                   <Link
+                    className="flex  mt-2 w-full items-center justify-center gap-2 rounded-xl border border-[#c79a4a]/40 bg-[#c79a4a]/5 px-5 py-4 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#8a641f] transition hover:bg-[#c79a4a]/10"
                     href="/contact"
-                    className="flex w-full items-center justify-center gap-2 rounded-xl border border-[#c79a4a]/40 bg-[#c79a4a]/5 px-5 py-4 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#8a641f] transition hover:bg-[#c79a4a]/10"
                   >
                     Contact Us
                     <ArrowRight className="h-3.5 w-3.5" />

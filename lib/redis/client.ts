@@ -21,6 +21,14 @@ function createRedisClient(): Redis {
     },
   });
 
+  client.on("connect", () => console.log("[Redis] connected"));
+  client.on("reconnecting", (ms: number) =>
+    console.log(`[Redis] reconnecting in ${ms}ms`),
+  );
+  client.on("end", () =>
+    console.log("[Redis] connection ended, status:", client.status),
+  );
+
   client.on("error", (error) => {
     console.error("[Redis] Connection error:", error.message);
   });

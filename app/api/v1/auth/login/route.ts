@@ -39,10 +39,29 @@ export async function POST(request: NextRequest) {
     const validPassword = user
       ? await bcrypt.compare(parsed.data.password, user.passwordHash)
       : false;
-    if (!user || !validPassword || user.isActive !== true) {
+    // Same response for an unknown email and a wrong password.
+    if (!user || !validPassword) {
       return NextResponse.json(
         { error: "Invalid email or password" },
         { status: 401 },
+      );
+    }
+
+    // Only reveal account state after the password is confirmed.
+    if (!user.isActive) {
+      return NextResponse.json(
+        { error: "This account is not active." },
+        { status: 403 },
+      );
+    }
+
+    if (!user.emailVerified) {
+      return NextResponse.json(
+        {
+          error: "Please verify your email before logging in.",
+          code: "EMAIL_NOT_VERIFIED",
+        },
+        { status: 403 },
       );
     }
 

@@ -185,7 +185,7 @@ export default async function MyMatrimonialProfilePage() {
                     className="group overflow-hidden rounded-2xl border bg-card shadow-sm transition duration-300 hover:-translate-y-1 hover:border-primary/30 hover:shadow-lg"
                   >
                     {/* Image */}
-                    <div className="relative h-56 overflow-hidden bg-muted">
+                    <div className="relative h-auto overflow-hidden bg-muted">
                       {profile.profileImage ? (
                         <img
                           src={profile.profileImage}
@@ -213,8 +213,8 @@ export default async function MyMatrimonialProfilePage() {
                       </div>
                     </div>
 
-                    {/* Details */}
                     <div className="space-y-4 p-5">
+                      {/* Details */}
                       <div className="space-y-3">
                         <div className="flex items-center gap-3 text-sm text-muted-foreground">
                           <MapPin className="size-4 shrink-0 text-primary" />

@@ -43,7 +43,6 @@ export async function sendVerificationEmail(
   verificationUrl: string,
 ) {
   const appUrl = process.env.APP_URL;
-
   if (!appUrl) {
     throw new Error("APP_URL is not configured.");
   }

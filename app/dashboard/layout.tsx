@@ -13,6 +13,11 @@ export default async function UserLayout({ children }: LayoutProps<"/admin">) {
     redirect("/login");
   }
 
+  if (!user.emailVerified) {
+    console.log("User email not verified, redirecting to /verify-email");
+    redirect("/verify-email");
+  }
+
   const isAdmin =
     user.role === "ADMIN" ||
     user.role === "STAFF" ||

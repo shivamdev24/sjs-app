@@ -212,6 +212,8 @@ export function LoginForm({
   const [state, formAction] = useActionState(loginAction, initialState);
   const [showPassword, setShowPassword] = useState(false);
 
+  console.log("Login form state:", state); // Debugging line
+
   return (
     <div className={cn("mx-auto w-full max-w-4xl", className)} {...props}>
       <Card className="overflow-hidden rounded-3xl border border-border/80 bg-card shadow-2xl shadow-brand-maroon/5">
