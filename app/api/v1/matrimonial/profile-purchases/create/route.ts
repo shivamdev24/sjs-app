@@ -1,6 +1,6 @@
-// import "@/services/payments/registerGateways";
 
 // import { NextRequest, NextResponse } from "next/server";
+// import "@/services/payments/registerGateways";
 // import { z } from "zod";
 
 // import prisma from "@/lib/prisma";
@@ -261,12 +261,12 @@ function getClientData(
   currency: string,
   buyer: { username: string | null; email: string },
 ) {
-  const key =
-    process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID || process.env.RAZORPAY_KEY_ID;
+  const key = process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID;
 
-  if (!key) {
-    throw new Error("Razorpay key ID is not configured.");
-  }
+if (!key) {
+  throw new Error("NEXT_PUBLIC_RAZORPAY_KEY_ID is not configured.");
+}
+
 
   return {
     key,
